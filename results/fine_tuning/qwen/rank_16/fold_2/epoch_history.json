@@ -1,0 +1,20 @@
+[
+  {
+    "epoch": 1,
+    "mean_training_loss": 0.05511114090964915,
+    "training_seconds": 2049.781896761,
+    "optimizer_updates": 54
+  },
+  {
+    "epoch": 2,
+    "mean_training_loss": 0.013913442380033086,
+    "training_seconds": 2042.9321299679996,
+    "optimizer_updates": 108
+  },
+  {
+    "epoch": 3,
+    "mean_training_loss": 0.006961074341755051,
+    "training_seconds": 2029.7559621399996,
+    "optimizer_updates": 162
+  }
+]

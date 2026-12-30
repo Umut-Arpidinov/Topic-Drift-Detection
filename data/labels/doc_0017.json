@@ -1,0 +1,36 @@
+{
+  "doc_id": "doc_0017",
+  "length_class": "long",
+  "n_words": 8846,
+  "n_paragraphs": 147,
+  "n_chunks": 58,
+  "drift": true,
+  "drift_type": "entity",
+  "onset": {
+    "paragraph": 115,
+    "word": 7260,
+    "chunk": 48,
+    "relative_position": 0.821
+  },
+  "entity_swap": {
+    "from": [
+      "TCP",
+      "Transmission Control Protocol"
+    ],
+    "to": "QUIC"
+  },
+  "base": {
+    "topic": "NET",
+    "title": "TCP",
+    "source_type": "wikipedia"
+  },
+  "generation": {
+    "method": "llm_entity",
+    "prompt_id": "entity_v1",
+    "model": "Grok 4.7",
+    "seed": 3017
+  },
+  "validation": {
+    "human_checked": true
+  }
+}

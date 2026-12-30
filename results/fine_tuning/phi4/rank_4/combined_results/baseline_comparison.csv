@@ -1,0 +1,15 @@
+,untuned_phi_nf4,rank4_held_out
+n_documents,30.0,30.0
+n_drift,24.0,24.0
+n_clean,6.0,6.0
+localized,3.0,8.0
+wrong_location,21.0,12.0
+no_alarm,0.0,4.0
+clean_false_alarm,6.0,2.0
+clean_correct,0.0,4.0
+document_precision,0.8,0.9090909090909091
+document_recall,1.0,0.8333333333333334
+document_f1,0.8888888888888888,0.8695652173913043
+drift_localization_rate,0.125,0.3333333333333333
+clean_false_alarm_rate,1.0,0.3333333333333333
+overall_success_rate,0.1,0.4

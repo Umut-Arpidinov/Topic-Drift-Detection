@@ -1,0 +1,74 @@
+{
+  "doc_id": "doc_0008",
+  "length_class": "short",
+  "n_words": 1539,
+  "n_paragraphs": 26,
+  "n_chunks": 10,
+  "drift": true,
+  "drift_type": "gradual",
+  "distance": "far",
+  "onset": {
+    "paragraph": 17,
+    "word": 1170,
+    "chunk": 7,
+    "relative_position": 0.76
+  },
+  "schedule": [
+    {
+      "paragraph": 17,
+      "mix": 0.2
+    },
+    {
+      "paragraph": 18,
+      "mix": 0.3
+    },
+    {
+      "paragraph": 19,
+      "mix": 0.5
+    },
+    {
+      "paragraph": 20,
+      "mix": 0.7
+    },
+    {
+      "paragraph": 21,
+      "mix": 0.85
+    },
+    {
+      "paragraph": 22,
+      "mix": 0.95
+    },
+    {
+      "paragraph": 23,
+      "mix": 1.0
+    },
+    {
+      "paragraph": 24,
+      "mix": 1.0
+    },
+    {
+      "paragraph": 25,
+      "mix": 1.0
+    }
+  ],
+  "transition_end": 23,
+  "base": {
+    "topic": "NET",
+    "title": "TCP",
+    "source_type": "wikipedia"
+  },
+  "foreign": {
+    "topic": "ML",
+    "title": "Linear regression",
+    "source_type": "llm_generated"
+  },
+  "generation": {
+    "method": "llm_ramp",
+    "prompt_id": "gradual_v1",
+    "model": "Grok 4.7",
+    "seed": 2008
+  },
+  "validation": {
+    "human_checked": true
+  }
+}

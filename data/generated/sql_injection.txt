@@ -1,0 +1,37 @@
+SQL injection is a class of security failure in which an application builds a database command by concatenating untrusted text into the command string. The database then parses that string as code. Data that was meant to be a value becomes syntax, and the command does something the programmer did not write.
+
+A typical case is a login form. The application may assemble a statement that compares a stored password with the text the user typed, placing that text inside quotes. If the user types a quote, closes the intended comparison, and appends a clause that is always true, the database can return a row even though no password matched. The same pattern applies to any query built by pasting request parameters into SQL.
+
+The failure is in the boundary between data and code. SQL is a language, and a string literal is only a literal until a quote ends it. Characters that are ordinary in a name or a comment become operators, comments, or additional statements when they are parsed. Filtering a few dangerous words does not restore the boundary, because the attacker can rephrase the same syntax.
+
+Prepared statements, also called parameterized queries, keep the boundary. The application sends the command structure and the values separately. The database compiles the structure once and binds each value as data, so a quote inside a value remains a quote. Most database libraries can do this for ordinary data manipulation statements. The application must actually use the mechanism. Building the statement with string concatenation and then preparing the result does not help.
+
+Stored procedures are not automatically safe. A procedure that receives a parameter and concatenates it into dynamic SQL inside the database has the same defect, only farther from the web form. A procedure that uses its parameters only as bound values is safe in the same way a prepared statement is safe.
+
+Identifiers are harder than values. A table name or a column name often cannot be passed as a bound parameter. If an application lets a user choose a sort column, it should map the user's choice onto a fixed list of known columns and ignore anything else. Quoting an identifier with the database's identifier rules is a second step, not a substitute for the list.
+
+Numbers and dates need the same treatment as strings. An application that inserts a numeric parameter without quotes, because it expects digits, still concatenates text. An attacker who sends characters other than digits can close the expression and append syntax. Binding the value, or rejecting the input before it is concatenated, closes that path.
+
+Second-order injection stores a payload and triggers it later. The text may be saved safely, then read back and concatenated into a different statement: a report, a batch job, or an administrative screen. Reviewing only the request that first received the text misses the bug. The dangerous moment is the concatenation, wherever it happens.
+
+Error messages are part of the attack surface. A database error that includes the query, the table name, or a constraint name tells an attacker how the statement is shaped. Applications that must fail should return a generic message to the user and keep the detail in a log the user cannot read.
+
+Blind injection is used when the application does not show query results or errors. The attacker asks a yes-or-no question by changing the query so that one answer makes the page respond normally and the other makes it slow, empty, or different. Timing, response size, and small differences in the page become the channel. The absence of a visible error is not evidence that the statement is safe.
+
+Union-based injection appends a second result set to the first, so rows from a table the original query never named appear in the response. It requires the attacker to match the number and types of columns the application expects. When that alignment is possible, the page becomes a window onto data the feature was not written to show.
+
+Stacked queries, where the driver allows more than one statement in a single string, let an injected payload run a command after the one the application intended. Not every database and driver permits this. Where it is permitted, the extra statement can change data or, if the account is privileged, change schema.
+
+The database account used by the application limits the damage and does not remove the bug. An account that can only read one table cannot read the others, but it can still be made to return or hide rows of the table it can read, which may be enough to bypass an authorization check. Administrative features should use a different account from the public site, with privileges limited to what that feature does.
+
+Object-relational mappers and query builders reduce injection when the application uses their parameter APIs. They do not remove it when the application passes a raw clause through. A review has to look for the raw path, not only for the presence of a framework.
+
+Input validation is useful and incomplete. Checking that a postal code has the expected shape rejects some junk and does nothing for a free-text field that legitimately contains apostrophes. Validation describes what the application wants. Binding describes what the database is allowed to treat as code. Both belong in the design. Only binding closes the injection.
+
+Logs and monitoring can show the symptom. A sudden run of database errors, queries with unexpected quotes, or requests whose parameters contain comment markers are worth investigating. They are not a control. By the time the log line is written, the statement has often already run.
+
+Testing for the defect belongs in ordinary development. Sending a single quote, a comment introducer, and a tautology through each query parameter, including headers and cookies that are copied into SQL, finds many of the concatenations. Code review finds the ones that are hard to reach from a test. Automated scanners help and miss statements that are built indirectly.
+
+Legacy code is where the pattern persists. A statement assembled twenty years ago still runs, and a new parameter is often added by copying the old concatenation. Replacing those statements with prepared ones is mechanical and easy to postpone, which is why the defect remains common in applications that otherwise look maintained.
+
+The same class of mistake appears in other query languages. An application that concatenates untrusted text into a command for a search engine, a directory, or a shell has confused data with syntax again. The remedy is the same idea: pass the structure and the values by separate channels, and keep a fixed allow-list where the language has no parameter for a name.

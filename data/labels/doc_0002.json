@@ -1,0 +1,33 @@
+{
+  "doc_id": "doc_0002",
+  "length_class": "short",
+  "n_words": 1499,
+  "n_paragraphs": 25,
+  "n_chunks": 9,
+  "drift": true,
+  "drift_type": "abrupt",
+  "distance": "far",
+  "onset": {
+    "paragraph": 13,
+    "word": 889,
+    "chunk": 5,
+    "relative_position": 0.593
+  },
+  "base": {
+    "topic": "ML",
+    "title": "Linear regression",
+    "source_type": "wikipedia"
+  },
+  "foreign": {
+    "topic": "NET",
+    "title": "TCP",
+    "source_type": "wikipedia"
+  },
+  "generation": {
+    "method": "paragraph_splice",
+    "seed": 1002
+  },
+  "validation": {
+    "human_checked": true
+  }
+}

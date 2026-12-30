@@ -1,0 +1,31 @@
+﻿doc_id,drift_type,length_class,gold,guess,outcome,flagged_chunks
+doc_0001,abrupt,short,8,8,localized,[8]
+doc_0002,abrupt,short,5,5,localized,"[5, 7, 8]"
+doc_0003,abrupt,medium,15,5,wrong_location,"[5, 7, 17, 18, 19, 20, 21, 22, 24, 25, 26]"
+doc_0004,abrupt,medium,30,7,wrong_location,"[7, 28, 30, 31, 32, 33, 34, 35, 36, 37, 38]"
+doc_0005,abrupt,long,47,8,wrong_location,"[8, 10, 12, 13, 17, 18, 25, 33, 34, 37, 38, 39, 40, 41, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61]"
+doc_0006,abrupt,long,73,3,wrong_location,"[3, 4, 5, 6, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 25, 27, 32, 33, 34, 36, 39, 42, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 55, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 71, 72, 73, 75, 76, 78, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92]"
+doc_0007,gradual,short,8,3,wrong_location,"[3, 5, 6, 7, 8, 9]"
+doc_0008,gradual,short,7,7,localized,"[7, 8, 9]"
+doc_0009,gradual,medium,22,12,wrong_location,"[12, 13, 14, 15, 19, 22, 23, 24, 25, 26]"
+doc_0010,gradual,medium,24,10,wrong_location,"[10, 16, 24, 25, 26, 27]"
+doc_0011,gradual,long,48,8,wrong_location,"[8, 10, 12, 13, 17, 18, 25, 33, 34, 37, 38, 39, 40, 41, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56]"
+doc_0012,gradual,long,47,3,wrong_location,"[3, 4, 5, 6, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 25, 27, 32, 33, 34, 36, 39, 42, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55]"
+doc_0013,entity,short,8,5,wrong_location,"[5, 6, 8]"
+doc_0014,entity,short,7,8,localized,[8]
+doc_0015,entity,medium,28,3,wrong_location,"[3, 5, 6, 7, 9, 13, 14, 16, 19, 20, 21, 23, 27, 28, 29, 30, 31, 32, 33, 34]"
+doc_0016,entity,medium,26,7,wrong_location,"[7, 27, 28, 30, 31]"
+doc_0017,entity,long,48,8,wrong_location,"[8, 10, 12, 13, 17, 18, 25, 33, 34, 37, 38, 39, 40, 41, 45, 46, 47, 48, 49, 51, 52, 53, 54, 55, 56, 57]"
+doc_0018,entity,long,47,3,wrong_location,"[3, 4, 5, 6, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 25, 27, 32, 33, 34, 36, 39, 42, 44, 45, 46, 47, 48, 49, 50, 52, 53, 54, 55, 56]"
+doc_0019,stance,short,7,5,wrong_location,"[5, 6, 7, 8]"
+doc_0020,stance,short,8,3,wrong_location,"[3, 4, 7, 8]"
+doc_0021,stance,medium,21,5,wrong_location,"[5, 7, 17, 19, 21, 22, 23, 24]"
+doc_0022,stance,medium,25,5,wrong_location,"[5, 6, 12, 14, 17, 21, 22, 24, 25, 26, 27, 28, 29, 30, 31]"
+doc_0023,stance,long,48,8,wrong_location,"[8, 10, 12, 13, 17, 18, 25, 33, 34, 37, 38, 39, 40, 41, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57]"
+doc_0024,stance,long,47,3,wrong_location,"[3, 4, 5, 6, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 25, 27, 32, 33, 34, 36, 39, 42, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55]"
+doc_0025,clean,short,,3,clean_false_alarm,"[3, 4, 5, 8]"
+doc_0026,clean,short,,,clean_correct,[]
+doc_0027,clean,medium,,5,clean_false_alarm,"[5, 6, 7, 8, 9, 10, 19, 20, 25]"
+doc_0028,clean,medium,,23,clean_false_alarm,[23]
+doc_0029,clean,long,,6,clean_false_alarm,"[6, 12, 13, 15, 16, 18, 19, 24, 30, 37, 41, 42, 45, 46, 47, 48, 50, 51]"
+doc_0030,clean,long,,33,clean_false_alarm,"[33, 39, 47]"

@@ -1,0 +1,33 @@
+{
+  "doc_id": "doc_0001",
+  "length_class": "short",
+  "n_words": 1485,
+  "n_paragraphs": 31,
+  "n_chunks": 9,
+  "drift": true,
+  "drift_type": "abrupt",
+  "distance": "near",
+  "onset": {
+    "paragraph": 20,
+    "word": 1221,
+    "chunk": 8,
+    "relative_position": 0.822
+  },
+  "base": {
+    "topic": "OS",
+    "title": "Process scheduling",
+    "source_type": "wikipedia"
+  },
+  "foreign": {
+    "topic": "DB",
+    "title": "PostgreSQL",
+    "source_type": "wikipedia"
+  },
+  "generation": {
+    "method": "paragraph_splice",
+    "seed": 1001
+  },
+  "validation": {
+    "human_checked": true
+  }
+}

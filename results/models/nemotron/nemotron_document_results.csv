@@ -1,0 +1,31 @@
+﻿doc_id,drift_type,length_class,gold,guess,outcome,flagged_chunks
+doc_0001,abrupt,short,8,8,localized,[8]
+doc_0002,abrupt,short,5,5,localized,"[5, 6, 7, 8]"
+doc_0003,abrupt,medium,15,4,wrong_location,"[4, 5, 6, 7, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26]"
+doc_0004,abrupt,medium,30,4,wrong_location,"[4, 5, 30, 31, 32, 33, 34, 35, 36, 37, 38]"
+doc_0005,abrupt,long,47,12,wrong_location,"[12, 33, 35, 40, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61]"
+doc_0006,abrupt,long,73,44,wrong_location,"[44, 45, 48, 52, 59, 61, 62, 63, 64, 66, 68, 72, 75, 76, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92]"
+doc_0007,gradual,short,8,9,localized,[9]
+doc_0008,gradual,short,7,9,wrong_location,[9]
+doc_0009,gradual,medium,22,9,wrong_location,"[9, 10, 19, 24, 25, 26]"
+doc_0010,gradual,medium,24,10,wrong_location,"[10, 16, 17, 19, 25, 26, 27]"
+doc_0011,gradual,long,48,12,wrong_location,"[12, 33, 35, 40, 47, 51, 52, 53, 54, 55, 56]"
+doc_0012,gradual,long,47,44,wrong_location,"[44, 45, 48, 49, 51, 52, 53, 54, 55]"
+doc_0013,entity,short,8,8,localized,[8]
+doc_0014,entity,short,7,,no_alarm,[]
+doc_0015,entity,medium,28,28,localized,"[28, 29, 30, 31, 32, 33, 34]"
+doc_0016,entity,medium,26,4,wrong_location,"[4, 5, 27, 28, 30, 31]"
+doc_0017,entity,long,48,12,wrong_location,"[12, 33, 35, 40, 47, 48, 49, 51, 53, 54, 55, 56, 57]"
+doc_0018,entity,long,47,44,wrong_location,"[44, 45, 50, 54]"
+doc_0019,stance,short,7,6,localized,"[6, 7]"
+doc_0020,stance,short,8,8,localized,[8]
+doc_0021,stance,medium,21,4,wrong_location,"[4, 5, 6, 7, 15, 16, 17, 18, 19, 22, 23, 24]"
+doc_0022,stance,medium,25,15,wrong_location,"[15, 21, 25]"
+doc_0023,stance,long,48,12,wrong_location,"[12, 33, 35, 40, 47, 51, 52, 54, 55, 57]"
+doc_0024,stance,long,47,44,wrong_location,"[44, 45, 47, 48, 49, 50, 51, 54, 55]"
+doc_0025,clean,short,,,clean_correct,[]
+doc_0026,clean,short,,,clean_correct,[]
+doc_0027,clean,medium,,6,clean_false_alarm,"[6, 9]"
+doc_0028,clean,medium,,,clean_correct,[]
+doc_0029,clean,long,,6,clean_false_alarm,"[6, 11, 13, 15, 16, 17, 18, 22, 23, 27, 28, 32, 34, 35, 36, 40, 43, 44, 46, 47, 48, 49, 50, 51, 52]"
+doc_0030,clean,long,,,clean_correct,[]

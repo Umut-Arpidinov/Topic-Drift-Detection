@@ -1,0 +1,126 @@
+{
+  "usable_judgments": 500,
+  "recovered_format": 1,
+  "complete_documents": 17,
+  "documents": [
+    {
+      "doc_id": "doc_0001",
+      "drift_type": "abrupt",
+      "gold": 8,
+      "guess": 8,
+      "outcome": "localized"
+    },
+    {
+      "doc_id": "doc_0002",
+      "drift_type": "abrupt",
+      "gold": 5,
+      "guess": 5,
+      "outcome": "localized"
+    },
+    {
+      "doc_id": "doc_0003",
+      "drift_type": "abrupt",
+      "gold": 15,
+      "guess": 5,
+      "outcome": "wrong_location"
+    },
+    {
+      "doc_id": "doc_0004",
+      "drift_type": "abrupt",
+      "gold": 30,
+      "guess": 5,
+      "outcome": "wrong_location"
+    },
+    {
+      "doc_id": "doc_0005",
+      "drift_type": "abrupt",
+      "gold": 47,
+      "guess": 47,
+      "outcome": "localized"
+    },
+    {
+      "doc_id": "doc_0006",
+      "drift_type": "abrupt",
+      "gold": 73,
+      "guess": 22,
+      "outcome": "wrong_location"
+    },
+    {
+      "doc_id": "doc_0007",
+      "drift_type": "gradual",
+      "gold": 8,
+      "guess": 9,
+      "outcome": "localized"
+    },
+    {
+      "doc_id": "doc_0008",
+      "drift_type": "gradual",
+      "gold": 7,
+      "guess": 9,
+      "outcome": "wrong_location"
+    },
+    {
+      "doc_id": "doc_0009",
+      "drift_type": "gradual",
+      "gold": 22,
+      "guess": 24,
+      "outcome": "wrong_location"
+    },
+    {
+      "doc_id": "doc_0010",
+      "drift_type": "gradual",
+      "gold": 24,
+      "guess": 25,
+      "outcome": "localized"
+    },
+    {
+      "doc_id": "doc_0011",
+      "drift_type": "gradual",
+      "gold": 48,
+      "guess": 51,
+      "outcome": "wrong_location"
+    },
+    {
+      "doc_id": "doc_0012",
+      "drift_type": "gradual",
+      "gold": 47,
+      "guess": 22,
+      "outcome": "wrong_location"
+    },
+    {
+      "doc_id": "doc_0013",
+      "drift_type": "entity",
+      "gold": 8,
+      "guess": 8,
+      "outcome": "localized"
+    },
+    {
+      "doc_id": "doc_0014",
+      "drift_type": "entity",
+      "gold": 7,
+      "guess": 8,
+      "outcome": "localized"
+    },
+    {
+      "doc_id": "doc_0015",
+      "drift_type": "entity",
+      "gold": 28,
+      "guess": 28,
+      "outcome": "localized"
+    },
+    {
+      "doc_id": "doc_0016",
+      "drift_type": "entity",
+      "gold": 26,
+      "guess": 5,
+      "outcome": "wrong_location"
+    },
+    {
+      "doc_id": "doc_0025",
+      "drift_type": "clean",
+      "gold": null,
+      "guess": null,
+      "outcome": "clean_correct"
+    }
+  ]
+}

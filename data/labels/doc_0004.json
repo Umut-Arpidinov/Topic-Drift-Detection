@@ -1,0 +1,33 @@
+{
+  "doc_id": "doc_0004",
+  "length_class": "medium",
+  "n_words": 5974,
+  "n_paragraphs": 99,
+  "n_chunks": 39,
+  "drift": true,
+  "drift_type": "abrupt",
+  "distance": "far",
+  "onset": {
+    "paragraph": 79,
+    "word": 4630,
+    "chunk": 30,
+    "relative_position": 0.775
+  },
+  "base": {
+    "topic": "NET",
+    "title": "DNS",
+    "source_type": "wikipedia"
+  },
+  "foreign": {
+    "topic": "ML",
+    "title": "Neural network",
+    "source_type": "wikipedia"
+  },
+  "generation": {
+    "method": "paragraph_splice",
+    "seed": 1004
+  },
+  "validation": {
+    "human_checked": true
+  }
+}

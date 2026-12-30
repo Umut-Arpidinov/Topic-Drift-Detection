@@ -1,0 +1,33 @@
+{
+  "doc_id": "doc_0021",
+  "length_class": "medium",
+  "n_words": 3831,
+  "n_paragraphs": 57,
+  "n_chunks": 25,
+  "drift": true,
+  "drift_type": "stance",
+  "onset": {
+    "paragraph": 47,
+    "word": 3213,
+    "chunk": 21,
+    "relative_position": 0.839
+  },
+  "stance": {
+    "before": "supportive",
+    "after": "critical"
+  },
+  "base": {
+    "topic": "OS",
+    "title": "Virtual memory",
+    "source_type": "wikipedia"
+  },
+  "generation": {
+    "method": "llm_stance",
+    "prompt_id": "stance_v1",
+    "model": "Grok 4.7",
+    "seed": 4021
+  },
+  "validation": {
+    "human_checked": true
+  }
+}

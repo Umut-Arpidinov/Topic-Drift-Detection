@@ -1,0 +1,33 @@
+{
+  "doc_id": "doc_0019",
+  "length_class": "short",
+  "n_words": 1443,
+  "n_paragraphs": 15,
+  "n_chunks": 9,
+  "drift": true,
+  "drift_type": "stance",
+  "onset": {
+    "paragraph": 12,
+    "word": 1179,
+    "chunk": 7,
+    "relative_position": 0.817
+  },
+  "stance": {
+    "before": "supportive",
+    "after": "critical"
+  },
+  "base": {
+    "topic": "SEC",
+    "title": "Cryptography",
+    "source_type": "wikipedia"
+  },
+  "generation": {
+    "method": "llm_stance",
+    "prompt_id": "stance_v1",
+    "model": "Grok 4.7",
+    "seed": 4019
+  },
+  "validation": {
+    "human_checked": true
+  }
+}

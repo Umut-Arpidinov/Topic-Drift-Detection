@@ -1,0 +1,12 @@
+filename,topic,title,n_words,n_paragraphs,length_class
+db_btree_wikipedia.txt,DB,B-tree,6008,121,gap
+db_postgresql_wikipedia.txt,DB,PostgreSQL,5423,151,medium
+ml_linear_regression_wikipedia.txt,ML,Linear regression,4566,80,medium
+ml_neural_network_wikipedia.txt,ML,Neural network,6153,116,gap
+net_dns_wikipedia.txt,NET,DNS,7180,126,gap
+net_tcp_wikipedia.txt,NET,TCP,9345,152,long
+os_scheduling_wikipedia.txt,OS,Process scheduling,4350,99,medium
+os_virtual_memory_wikipedia.txt,OS,Virtual memory,4033,57,medium
+sec_computer_security_wikipedia.txt,SEC,Computer security,14024,284,long
+sec_cryptography_wikipedia.txt,SEC,Cryptography,7651,76,gap
+sec_dos_wikipedia.txt,SEC,Denial-of-service attack,7345,82,gap

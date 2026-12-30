@@ -1,0 +1,16 @@
+doc_id,drift_type,length_class,gold,guess,outcome,flagged_chunks
+doc_0001,abrupt,short,8.0,8.0,localized,[8]
+doc_0003,abrupt,medium,15.0,7.0,wrong_location,"[7, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26]"
+doc_0006,abrupt,long,73.0,44.0,wrong_location,"[44, 45, 52, 53, 63, 71, 72, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92]"
+doc_0007,gradual,short,8.0,8.0,localized,"[8, 9]"
+doc_0009,gradual,medium,22.0,10.0,wrong_location,"[10, 23, 24, 25, 26]"
+doc_0012,gradual,long,47.0,44.0,wrong_location,"[44, 45, 48, 49, 50, 51, 52, 53, 54, 55]"
+doc_0013,entity,short,8.0,8.0,localized,[8]
+doc_0015,entity,medium,28.0,28.0,localized,"[28, 29, 30, 31, 32, 33, 34]"
+doc_0018,entity,long,47.0,44.0,wrong_location,"[44, 45, 50, 52, 53, 54, 56]"
+doc_0021,stance,medium,21.0,7.0,wrong_location,"[7, 19, 21, 22, 23, 24]"
+doc_0022,stance,medium,25.0,21.0,wrong_location,"[21, 27, 28, 30, 31]"
+doc_0024,stance,long,47.0,44.0,wrong_location,"[44, 45, 48, 49, 50, 51, 52, 53, 54, 55]"
+doc_0025,clean,short,,,clean_correct,[]
+doc_0028,clean,medium,,,clean_correct,[]
+doc_0029,clean,long,,15.0,clean_false_alarm,"[15, 23, 43, 48, 49, 51]"

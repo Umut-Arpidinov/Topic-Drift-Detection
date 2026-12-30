@@ -1,0 +1,13 @@
+,untuned_same_15_documents,rank4_fold2,rank8_fold2
+n_documents,15.0,15.0,15.0
+localized,3.0,3.0,3.0
+wrong_location,9.0,9.0,9.0
+no_alarm,0.0,0.0,0.0
+clean_false_alarm,1.0,1.0,1.0
+clean_correct,2.0,2.0,2.0
+document_precision,0.9230769230769231,0.9230769230769231,0.9230769230769231
+document_recall,1.0,1.0,1.0
+document_f1,0.96,0.96,0.96
+drift_localization_rate,0.25,0.25,0.25
+clean_false_alarm_rate,0.3333333333333333,0.3333333333333333,0.3333333333333333
+overall_success_rate,0.3333333333333333,0.3333333333333333,0.3333333333333333

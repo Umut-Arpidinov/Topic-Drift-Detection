@@ -1,0 +1,22 @@
+{
+  "doc_id": "doc_0025",
+  "length_class": "short",
+  "n_words": 1451,
+  "n_paragraphs": 15,
+  "n_chunks": 9,
+  "drift": false,
+  "drift_type": "clean",
+  "onset": null,
+  "base": {
+    "topic": "SEC",
+    "title": "Denial-of-service attack",
+    "source_type": "wikipedia"
+  },
+  "generation": {
+    "method": "paragraph_cut",
+    "seed": 5025
+  },
+  "validation": {
+    "human_checked": false
+  }
+}

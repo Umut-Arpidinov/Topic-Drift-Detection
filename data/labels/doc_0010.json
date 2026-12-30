@@ -1,0 +1,82 @@
+{
+  "doc_id": "doc_0010",
+  "length_class": "medium",
+  "n_words": 4332,
+  "n_paragraphs": 77,
+  "n_chunks": 28,
+  "drift": true,
+  "drift_type": "gradual",
+  "distance": "far",
+  "onset": {
+    "paragraph": 66,
+    "word": 3645,
+    "chunk": 24,
+    "relative_position": 0.841
+  },
+  "schedule": [
+    {
+      "paragraph": 66,
+      "mix": 0.2
+    },
+    {
+      "paragraph": 67,
+      "mix": 0.3
+    },
+    {
+      "paragraph": 68,
+      "mix": 0.5
+    },
+    {
+      "paragraph": 69,
+      "mix": 0.7
+    },
+    {
+      "paragraph": 70,
+      "mix": 0.85
+    },
+    {
+      "paragraph": 71,
+      "mix": 0.95
+    },
+    {
+      "paragraph": 72,
+      "mix": 1.0
+    },
+    {
+      "paragraph": 73,
+      "mix": 1.0
+    },
+    {
+      "paragraph": 74,
+      "mix": 1.0
+    },
+    {
+      "paragraph": 75,
+      "mix": 1.0
+    },
+    {
+      "paragraph": 76,
+      "mix": 1.0
+    }
+  ],
+  "transition_end": 72,
+  "base": {
+    "topic": "ML",
+    "title": "Linear regression",
+    "source_type": "wikipedia"
+  },
+  "foreign": {
+    "topic": "NET",
+    "title": "DNS",
+    "source_type": "llm_generated"
+  },
+  "generation": {
+    "method": "llm_ramp",
+    "prompt_id": "gradual_v1",
+    "model": "Grok 4.7",
+    "seed": 2010
+  },
+  "validation": {
+    "human_checked": true
+  }
+}

@@ -1,0 +1,127 @@
+{
+  "method": "anchor",
+  "model": "BAAI/bge-small-en-v1.5",
+  "chunk_size": 150,
+  "documents": [
+    {
+      "doc_id": "doc_0001",
+      "guess": 3
+    },
+    {
+      "doc_id": "doc_0002",
+      "guess": 3
+    },
+    {
+      "doc_id": "doc_0003",
+      "guess": 17
+    },
+    {
+      "doc_id": "doc_0004",
+      "guess": 31
+    },
+    {
+      "doc_id": "doc_0005",
+      "guess": null
+    },
+    {
+      "doc_id": "doc_0006",
+      "guess": 76
+    },
+    {
+      "doc_id": "doc_0007",
+      "guess": 5
+    },
+    {
+      "doc_id": "doc_0008",
+      "guess": 4
+    },
+    {
+      "doc_id": "doc_0009",
+      "guess": 10
+    },
+    {
+      "doc_id": "doc_0010",
+      "guess": 26
+    },
+    {
+      "doc_id": "doc_0011",
+      "guess": null
+    },
+    {
+      "doc_id": "doc_0012",
+      "guess": 53
+    },
+    {
+      "doc_id": "doc_0013",
+      "guess": 3
+    },
+    {
+      "doc_id": "doc_0014",
+      "guess": 4
+    },
+    {
+      "doc_id": "doc_0015",
+      "guess": 9
+    },
+    {
+      "doc_id": "doc_0016",
+      "guess": null
+    },
+    {
+      "doc_id": "doc_0017",
+      "guess": null
+    },
+    {
+      "doc_id": "doc_0018",
+      "guess": null
+    },
+    {
+      "doc_id": "doc_0019",
+      "guess": 3
+    },
+    {
+      "doc_id": "doc_0020",
+      "guess": 2
+    },
+    {
+      "doc_id": "doc_0021",
+      "guess": null
+    },
+    {
+      "doc_id": "doc_0022",
+      "guess": 16
+    },
+    {
+      "doc_id": "doc_0023",
+      "guess": null
+    },
+    {
+      "doc_id": "doc_0024",
+      "guess": null
+    },
+    {
+      "doc_id": "doc_0025",
+      "guess": 3
+    },
+    {
+      "doc_id": "doc_0026",
+      "guess": 3
+    },
+    {
+      "doc_id": "doc_0027",
+      "guess": 23
+    },
+    {
+      "doc_id": "doc_0028",
+      "guess": null
+    },
+    {
+      "doc_id": "doc_0029",
+      "guess": null
+    },
+    {
+      "doc_id": "doc_0030",
+      "guess": null
+    }
+  ]
+}

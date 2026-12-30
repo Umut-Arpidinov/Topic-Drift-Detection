@@ -1,0 +1,24 @@
+{
+  "doc_id": "doc_0026",
+  "length_class": "short",
+  "n_words": 1110,
+  "n_paragraphs": 19,
+  "n_chunks": 7,
+  "drift": false,
+  "drift_type": "clean",
+  "onset": null,
+  "base": {
+    "topic": "SEC",
+    "title": "SQL injection",
+    "source_type": "llm_generated"
+  },
+  "generation": {
+    "method": "llm_article",
+    "prompt_id": "clean_v1",
+    "model": "Grok 4.7",
+    "seed": 5026
+  },
+  "validation": {
+    "human_checked": false
+  }
+}

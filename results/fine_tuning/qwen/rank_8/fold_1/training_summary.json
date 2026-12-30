@@ -1,0 +1,16 @@
+{
+  "fold": "fold_1",
+  "rank": 8,
+  "optimizer_updates": 183,
+  "training_seconds_excluding_checkpoints": 7383.387418520999,
+  "peak_allocated_gpu_gib": 12.14488410949707,
+  "trainable_parameters": 3833856,
+  "trainable_percentage": 0.04678532695183473,
+  "epoch_losses": [
+    0.07784952281890432,
+    0.018778886076974276,
+    0.011275317181254522
+  ],
+  "final_adapter": "/kaggle/working/qwen_lora/rank_8/fold_1/checkpoint_epoch_3/adapter",
+  "test_evaluated": false
+}

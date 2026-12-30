@@ -1,0 +1,166 @@
+{
+  "doc_id": "doc_0011",
+  "length_class": "long",
+  "n_words": 8689,
+  "n_paragraphs": 147,
+  "n_chunks": 57,
+  "drift": true,
+  "drift_type": "gradual",
+  "distance": "far",
+  "onset": {
+    "paragraph": 115,
+    "word": 7260,
+    "chunk": 48,
+    "relative_position": 0.836
+  },
+  "schedule": [
+    {
+      "paragraph": 115,
+      "mix": 0.2
+    },
+    {
+      "paragraph": 116,
+      "mix": 0.3
+    },
+    {
+      "paragraph": 117,
+      "mix": 0.5
+    },
+    {
+      "paragraph": 118,
+      "mix": 0.7
+    },
+    {
+      "paragraph": 119,
+      "mix": 0.85
+    },
+    {
+      "paragraph": 120,
+      "mix": 0.95
+    },
+    {
+      "paragraph": 121,
+      "mix": 1.0
+    },
+    {
+      "paragraph": 122,
+      "mix": 1.0
+    },
+    {
+      "paragraph": 123,
+      "mix": 1.0
+    },
+    {
+      "paragraph": 124,
+      "mix": 1.0
+    },
+    {
+      "paragraph": 125,
+      "mix": 1.0
+    },
+    {
+      "paragraph": 126,
+      "mix": 1.0
+    },
+    {
+      "paragraph": 127,
+      "mix": 1.0
+    },
+    {
+      "paragraph": 128,
+      "mix": 1.0
+    },
+    {
+      "paragraph": 129,
+      "mix": 1.0
+    },
+    {
+      "paragraph": 130,
+      "mix": 1.0
+    },
+    {
+      "paragraph": 131,
+      "mix": 1.0
+    },
+    {
+      "paragraph": 132,
+      "mix": 1.0
+    },
+    {
+      "paragraph": 133,
+      "mix": 1.0
+    },
+    {
+      "paragraph": 134,
+      "mix": 1.0
+    },
+    {
+      "paragraph": 135,
+      "mix": 1.0
+    },
+    {
+      "paragraph": 136,
+      "mix": 1.0
+    },
+    {
+      "paragraph": 137,
+      "mix": 1.0
+    },
+    {
+      "paragraph": 138,
+      "mix": 1.0
+    },
+    {
+      "paragraph": 139,
+      "mix": 1.0
+    },
+    {
+      "paragraph": 140,
+      "mix": 1.0
+    },
+    {
+      "paragraph": 141,
+      "mix": 1.0
+    },
+    {
+      "paragraph": 142,
+      "mix": 1.0
+    },
+    {
+      "paragraph": 143,
+      "mix": 1.0
+    },
+    {
+      "paragraph": 144,
+      "mix": 1.0
+    },
+    {
+      "paragraph": 145,
+      "mix": 1.0
+    },
+    {
+      "paragraph": 146,
+      "mix": 1.0
+    }
+  ],
+  "transition_end": 121,
+  "base": {
+    "topic": "NET",
+    "title": "TCP",
+    "source_type": "wikipedia"
+  },
+  "foreign": {
+    "topic": "SEC",
+    "title": "Cryptography",
+    "source_type": "llm_generated"
+  },
+  "generation": {
+    "method": "llm_ramp",
+    "prompt_id": "gradual_v1",
+    "model": "Grok 4.7",
+    "seed": 2011
+  },
+  "validation": {
+    "human_checked": true
+  }
+}

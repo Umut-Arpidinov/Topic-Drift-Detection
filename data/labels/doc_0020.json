@@ -1,0 +1,33 @@
+{
+  "doc_id": "doc_0020",
+  "length_class": "short",
+  "n_words": 1495,
+  "n_paragraphs": 25,
+  "n_chunks": 9,
+  "drift": true,
+  "drift_type": "stance",
+  "onset": {
+    "paragraph": 21,
+    "word": 1213,
+    "chunk": 8,
+    "relative_position": 0.811
+  },
+  "stance": {
+    "before": "supportive",
+    "after": "critical"
+  },
+  "base": {
+    "topic": "ML",
+    "title": "Neural network",
+    "source_type": "wikipedia"
+  },
+  "generation": {
+    "method": "llm_stance",
+    "prompt_id": "stance_v1",
+    "model": "Grok 4.7",
+    "seed": 4020
+  },
+  "validation": {
+    "human_checked": true
+  }
+}

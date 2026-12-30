@@ -1,0 +1,193 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{booktabs}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+
+\title{Pilot progress: localizing topic drift\\in computer-science documents}
+\author{}
+\date{13 October 2026}
+
+\begin{document}
+\maketitle
+
+\section{What this pilot is}
+
+The detector receives one continuous document and must answer two questions: has the text moved away from its opening topic, and where did that move begin? Real documents do not mark that point, so the pilot builds the documents and stores the answer in a separate label. The detector never sees the label.
+
+The pilot is 30 documents in computer science, ten in each length class. A short document has 1{,}000--2{,}000 words, a medium document 3{,}000--6{,}000, and a long document 8{,}000--15{,}000. Drift, when it exists, begins at a paragraph boundary and between 15\% and 85\% of the words. Paragraphs are joined by a single blank line. The text contains no heading, list, or other mark that would reveal the injection point. Position is stored as a paragraph index, a word offset, a chunk index (150 words), and a fraction of the document.
+
+\section{Status}
+
+All thirty documents are built, and all thirty have been read and marked \texttt{human\_checked}. Each length class has two documents of each type.
+
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Type & Built & Human-checked \\
+\midrule
+Abrupt  & 6 & 6 \\
+Gradual & 6 & 6 \\
+Entity  & 6 & 6 \\
+Stance  & 6 & 6 \\
+Clean   & 6 & 6 \\
+\midrule
+Total   & 30 & 30 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Materials}
+
+Eleven Wikipedia articles were cleaned into prose paragraphs: headings, lists, and trailing reference sections were removed, and the paragraph order was kept. The articles cover databases (B-tree, PostgreSQL), networking (TCP, DNS), operating systems (process scheduling, virtual memory), machine learning (linear regression, neural networks), and security (cryptography, computer security, denial of service). Word counts were written to a length table so each document could be cut, at a paragraph boundary, into its length class.
+
+Four further articles were written as continuous prose for the clean set: SQL injection, compiler optimization, distributed consensus, and file systems. The recorded model is Grok 4.7 and the prompt id is \texttt{clean\_v1}.
+
+For abrupt drift, \emph{near} means databases paired with operating systems. \emph{Far} means any other cross-topic pair. Two articles from the same topic are not spliced together.
+
+\section{What has been built}
+
+\subsection{Abrupt (six documents)}
+
+An abrupt document keeps the opening of one article and then continues with paragraphs from a second article. The foreign text does not start at that article's first paragraph. The join is only a paragraph break.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lllr@{}}
+\toprule
+Doc & Pair & Distance & Onset \\
+\midrule
+doc\_0001 & Process scheduling, then PostgreSQL & near & 0.822 \\
+doc\_0002 & Linear regression, then TCP & far & 0.593 \\
+doc\_0003 & Virtual memory, then B-tree & near & 0.569 \\
+doc\_0004 & DNS, then neural networks & far & 0.775 \\
+doc\_0005 & TCP, then cryptography & far & 0.751 \\
+doc\_0006 & Computer security, then process scheduling & far & 0.786 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+All six were read around the join and marked checked. Lengths are 1{,}485, 1{,}499, 4{,}058, 5{,}974, 9{,}423, and 14{,}093 words.
+
+\subsection{Gradual (six documents)}
+
+A gradual document keeps one article. From the onset onward, successive paragraphs are rewritten so a second topic takes a larger share: 0.2, 0.3, 0.5, 0.7, 0.85, 0.95, then 1.0. If the tail is longer than seven paragraphs, every later paragraph is entirely the new topic. The onset is the first paragraph whose mix is 0.2. The label also stores the full schedule and \texttt{transition\_end}, the first paragraph whose mix is 1.0. Rewrites were written in order, each one conditioned on the paragraph before it. The recorded model is Grok 4.7 and the prompt id is \texttt{gradual\_v1}. No external API key was used.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lllr@{}}
+\toprule
+Doc & From, toward & Distance & Onset \\
+\midrule
+doc\_0007 & PostgreSQL toward process scheduling & near & 0.792 \\
+doc\_0008 & TCP toward linear regression & far & 0.760 \\
+doc\_0009 & Process scheduling toward B-tree & near & 0.828 \\
+doc\_0010 & Linear regression toward DNS & far & 0.841 \\
+doc\_0011 & TCP toward cryptography & far & 0.836 \\
+doc\_0012 & Computer security toward PostgreSQL & far & 0.839 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+All six were read at the first mixed paragraph and at the first fully new paragraph, and marked checked.
+
+\subsection{Entity (six documents)}
+
+An entity document keeps one topic. From the onset onward, the named thing changes and the technical details are rewritten so they fit the new name. A blind substitution is not used. The label stores \texttt{entity\_swap} (every replaced form, and the new name). There is no topic-distance field and no mix schedule, because the topic does not change. The recorded model is Grok 4.7 and the prompt id is \texttt{entity\_v1}.
+
+\begin{center}
+\small
+\begin{tabular}{@{}llr@{}}
+\toprule
+Doc & Swap & Onset \\
+\midrule
+doc\_0013 & B-tree becomes an LSM-tree & 0.815 \\
+doc\_0014 & TCP becomes QUIC & 0.816 \\
+doc\_0015 & PostgreSQL becomes MongoDB & 0.807 \\
+doc\_0016 & DNS becomes Consul & 0.818 \\
+doc\_0017 & TCP becomes QUIC (full article) & 0.821 \\
+doc\_0018 & Connected-car computers become the Boeing 787 core system & 0.828 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+All six were read at the paragraph before the onset and at the onset paragraph, and marked checked. Lengths are 1{,}474, 1{,}434, 5{,}341, 4{,}906, 8{,}846, and 8{,}653 words.
+
+\subsection{Stance (six documents)}
+
+A stance document keeps one topic. From the onset onward, every paragraph is rewritten so the judgment flips from supportive to critical. The topic, the named systems, and the technical facts stay. The label stores \texttt{stance} with \texttt{before} supportive and \texttt{after} critical. It carries no distance, mix schedule, or entity swap. Rewrites were written in order. The recorded model is Grok 4.7 and the prompt id is \texttt{stance\_v1}.
+
+\begin{center}
+\small
+\begin{tabular}{@{}llr@{}}
+\toprule
+Doc & Topic & Onset \\
+\midrule
+doc\_0019 & Cryptography & 0.817 \\
+doc\_0020 & Neural network & 0.811 \\
+doc\_0021 & Virtual memory & 0.839 \\
+doc\_0022 & B-tree & 0.799 \\
+doc\_0023 & TCP & 0.829 \\
+doc\_0024 & Computer security & 0.846 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+All six were read at the flip and marked checked. Lengths are 1{,}443, 1{,}495, 3{,}831, 4{,}813, 8{,}756, and 8{,}477 words.
+
+\subsection{Clean (six documents)}
+
+A clean document stays on one topic for its whole length. The label has \texttt{drift} false and \texttt{onset} null. Two documents are Wikipedia prose cut at a paragraph boundary. Four are generated articles, so a change in writing style is not by itself a sign of drift.
+
+\begin{center}
+\small
+\begin{tabular}{@{}llr@{}}
+\toprule
+Doc & Source & Words \\
+\midrule
+doc\_0025 & Denial-of-service attack (Wikipedia) & 1{,}451 \\
+doc\_0026 & SQL injection (generated) & 1{,}110 \\
+doc\_0027 & Cryptography (Wikipedia) & 4{,}992 \\
+doc\_0028 & Compiler optimization (generated) & 4{,}647 \\
+doc\_0029 & Distributed consensus (generated) & 8{,}134 \\
+doc\_0030 & File systems (generated) & 8{,}168 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+All six were read through and marked checked.
+
+\section{Files}
+
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Path & Role \\
+\midrule
+\texttt{data/raw}, \texttt{data/clean} & Source articles and cleaned prose \\
+\texttt{data/generated} & Generated articles used by the clean set \\
+\texttt{data/docs} & The 30 documents the detector will see \\
+\texttt{data/labels} & One JSON answer key per document \\
+\texttt{data/manifest.jsonl} & One line per document \\
+\texttt{data/gradual\_jobs}, \texttt{data/entity\_jobs}, \texttt{data/stance\_jobs} & Rewrite jobs \\
+\texttt{src/prepare\_raw.py} & Clean articles and write the length table \\
+\texttt{src/build\_abrupt.py} & Build the abrupt set \\
+\texttt{src/build\_gradual.py} & Build the gradual set \\
+\texttt{src/build\_entity.py} & Build the entity set \\
+\texttt{src/build\_stance.py} & Build the stance set \\
+\texttt{src/build\_clean.py} & Build the clean set and check all 30 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Each builder checks paragraph count, word count against the length class, onset fraction, empty paragraphs, headings, and list items. The gradual, entity, and stance builders also reject a missing rewrite. \texttt{python src/build\_clean.py check} repeats those checks for every document and confirms that the manifest matches the label files.
+
+\section{What is next}
+
+\begin{enumerate}
+\item Run \texttt{python src/build\_clean.py check} and keep the pass line for all 30 documents.
+\item Plot the anchor-similarity curve for one document of each type, then run the first detector and break the scores down by type and length.
+\end{enumerate}
+
+\end{document}

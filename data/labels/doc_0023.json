@@ -1,0 +1,33 @@
+{
+  "doc_id": "doc_0023",
+  "length_class": "long",
+  "n_words": 8756,
+  "n_paragraphs": 147,
+  "n_chunks": 58,
+  "drift": true,
+  "drift_type": "stance",
+  "onset": {
+    "paragraph": 115,
+    "word": 7260,
+    "chunk": 48,
+    "relative_position": 0.829
+  },
+  "stance": {
+    "before": "supportive",
+    "after": "critical"
+  },
+  "base": {
+    "topic": "NET",
+    "title": "TCP",
+    "source_type": "wikipedia"
+  },
+  "generation": {
+    "method": "llm_stance",
+    "prompt_id": "stance_v1",
+    "model": "Grok 4.7",
+    "seed": 4023
+  },
+  "validation": {
+    "human_checked": true
+  }
+}

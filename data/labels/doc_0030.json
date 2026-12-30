@@ -1,0 +1,24 @@
+{
+  "doc_id": "doc_0030",
+  "length_class": "long",
+  "n_words": 8168,
+  "n_paragraphs": 76,
+  "n_chunks": 54,
+  "drift": false,
+  "drift_type": "clean",
+  "onset": null,
+  "base": {
+    "topic": "OS",
+    "title": "File systems",
+    "source_type": "llm_generated"
+  },
+  "generation": {
+    "method": "llm_article",
+    "prompt_id": "clean_v1",
+    "model": "Grok 4.7",
+    "seed": 5030
+  },
+  "validation": {
+    "human_checked": false
+  }
+}

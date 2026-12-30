@@ -1,0 +1,147 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{booktabs,tabularx,array}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5em}
+\setlength{\emergencystretch}{3em}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\author{}
+
+\title{Pilot -- Week 1 Report\\[0.4em]\large Localizing topic drift in computer-science documents}
+\date{6 October 2026}
+\begin{document}
+\maketitle
+
+\section{Goal and setup}
+
+The detector receives one continuous document and must answer two questions: has the text moved away from its opening topic, and where did that move begin? The pilot builds the documents and stores the answer in a separate label. The detector never sees the label.
+
+The pilot is 30 documents in computer science, ten in each length class: short (1,000--2,000 words), medium (3,000--6,000), and long (8,000--15,000). Drift, when it exists, begins at a paragraph boundary and between 15\% and 85\% of the words. Paragraphs are joined by a single blank line. The text has no heading or list that would reveal the injection point. Position is stored as a paragraph index, a word offset, a chunk index (150 words), and a fraction of the document.
+
+Environment. Local, 6 October 2026. Rewrites use Grok 4.7. No external API key was used.
+
+\section{Materials}
+
+Eleven Wikipedia articles were cleaned into prose paragraphs: headings, lists, and trailing reference sections were removed, and the paragraph order was kept. The articles cover databases (B-tree, PostgreSQL), networking (TCP, DNS), operating systems (process scheduling, virtual memory), machine learning (linear regression, neural networks), and security (cryptography, computer security, denial of service). Word counts were written to a length table so each document could be cut, at a paragraph boundary, into its length class.
+
+For abrupt and gradual drift, \emph{near} means databases paired with operating systems. \emph{Far} means any other cross-topic pair. Two articles from the same topic are not spliced together.
+
+\section{What was built}
+
+Eighteen of the thirty documents are built. Twelve have been read and marked {\ttfamily\small human\_checked}. The six entity documents pass the automatic checks and still need that reading.
+
+\par\begingroup\small
+\renewcommand{\arraystretch}{1.18}
+\begin{tabularx}{\textwidth}{@{}YYYY@{}}
+\toprule
+\textbf{Type} & \textbf{Built} & \textbf{Human-checked} & \textbf{Still to build} \\
+\midrule
+Abrupt & 6 & 6 & 0 \\
+Gradual & 6 & 6 & 0 \\
+Entity & 6 & 0 & 0 \\
+Stance & 0 & 0 & 6 \\
+Clean & 0 & 0 & 6 \\
+\textbf{Total} & \textbf{18} & \textbf{12} & \textbf{12} \\
+\bottomrule
+\end{tabularx}
+\par\endgroup
+
+\emph{Table 1: Status at the end of week 1.}
+
+Each length class already has six documents: two abrupt, two gradual, and two entity.
+
+\textbf{Abrupt.} The opening of one article continues with paragraphs from a second article. The foreign text does not start at that article's first paragraph. The join is only a paragraph break. All six were read around the join. Lengths are 1,485, 1,499, 4,058, 5,974, 9,423, and 14,093 words.
+
+\par\begingroup\small
+\renewcommand{\arraystretch}{1.18}
+\begin{tabularx}{\textwidth}{@{}YYYY@{}}
+\toprule
+\textbf{Doc} & \textbf{Pair} & \textbf{Distance} & \textbf{Onset} \\
+\midrule
+doc\_0001 & Process scheduling, then PostgreSQL & near & 0.822 \\
+doc\_0002 & Linear regression, then TCP & far & 0.593 \\
+doc\_0003 & Virtual memory, then B-tree & near & 0.569 \\
+doc\_0004 & DNS, then neural networks & far & 0.775 \\
+doc\_0005 & TCP, then cryptography & far & 0.751 \\
+doc\_0006 & Computer security, then process scheduling & far & 0.786 \\
+\bottomrule
+\end{tabularx}
+\par\endgroup
+
+\emph{Table 2: Abrupt documents.}
+
+\textbf{Gradual.} One article is kept. From the onset, successive paragraphs are rewritten so a second topic takes a larger share: 0.2, 0.3, 0.5, 0.7, 0.85, 0.95, then 1.0. Later paragraphs, if any, are entirely the new topic. The onset is the first paragraph whose mix is 0.2. The label stores the schedule and {\ttfamily\small transition\_end}. Prompt id: {\ttfamily\small gradual\_v1}. All six were read at the first mixed paragraph and at the first fully new paragraph.
+
+\par\begingroup\small
+\renewcommand{\arraystretch}{1.18}
+\begin{tabularx}{\textwidth}{@{}YYYY@{}}
+\toprule
+\textbf{Doc} & \textbf{From, toward} & \textbf{Distance} & \textbf{Onset} \\
+\midrule
+doc\_0007 & PostgreSQL toward process scheduling & near & 0.792 \\
+doc\_0008 & TCP toward linear regression & far & 0.760 \\
+doc\_0009 & Process scheduling toward B-tree & near & 0.828 \\
+doc\_0010 & Linear regression toward DNS & far & 0.841 \\
+doc\_0011 & TCP toward cryptography & far & 0.836 \\
+doc\_0012 & Computer security toward PostgreSQL & far & 0.839 \\
+\bottomrule
+\end{tabularx}
+\par\endgroup
+
+\emph{Table 3: Gradual documents.}
+
+\textbf{Entity.} One topic is kept. From the onset, the named thing changes and the technical details are rewritten so they fit the new name. The label stores {\ttfamily\small entity\_swap}. Prompt id: {\ttfamily\small entity\_v1}. These six are not yet marked human-checked. The check is to read the paragraph before the onset and the onset paragraph.
+
+\par\begingroup\small
+\renewcommand{\arraystretch}{1.18}
+\begin{tabularx}{\textwidth}{@{}YYY@{}}
+\toprule
+\textbf{Doc} & \textbf{Swap} & \textbf{Onset} \\
+\midrule
+doc\_0013 & B-tree becomes an LSM-tree & 0.815 \\
+doc\_0014 & TCP becomes QUIC & 0.816 \\
+doc\_0015 & PostgreSQL becomes MongoDB & 0.807 \\
+doc\_0016 & DNS becomes Consul & 0.818 \\
+doc\_0017 & TCP becomes QUIC (full article) & 0.821 \\
+doc\_0018 & Connected-car computers become the Boeing 787 core system & 0.828 \\
+\bottomrule
+\end{tabularx}
+\par\endgroup
+
+\emph{Table 4: Entity documents.}
+
+\section{Files}
+
+\par\begingroup\small
+\renewcommand{\arraystretch}{1.18}
+\begin{tabularx}{\textwidth}{@{}YY@{}}
+\toprule
+\textbf{Path} & \textbf{Role} \\
+\midrule
+{\ttfamily\small data/\allowbreak{}raw}, {\ttfamily\small data/\allowbreak{}clean} & Source articles and cleaned prose \\
+{\ttfamily\small data/\allowbreak{}docs} & The 18 documents the detector will see \\
+{\ttfamily\small data/\allowbreak{}labels} & One JSON answer key per document \\
+{\ttfamily\small data/\allowbreak{}manifest.jsonl} & One line per document \\
+{\ttfamily\small src/\allowbreak{}builders/\allowbreak{}prepare\_raw.py} & Clean articles and write the length table \\
+{\ttfamily\small src/\allowbreak{}builders/\allowbreak{}build\_abrupt.py}, {\ttfamily\small src/\allowbreak{}builders/\allowbreak{}build\_gradual.py}, {\ttfamily\small src/\allowbreak{}builders/\allowbreak{}build\_entity.py} & Build those three sets \\
+\bottomrule
+\end{tabularx}
+\par\endgroup
+
+Each builder checks paragraph count, word count against the length class, onset fraction, empty paragraphs, headings, and list items. The gradual and entity builders also reject a missing rewrite.
+
+\section{What remains}
+
+\begin{enumerate}
+\item Read the six entity documents at the onset and mark them checked.
+\item Build six stance documents: the topic stays, and from the onset the judgment flips from supportive to critical.
+\item Build six clean documents, with no drift, mixing Wikipedia text and generated text.
+\item Run the automatic check on all 30 documents.
+\item Plot the anchor-similarity curve for one document of each type, then run the first detector and break the scores down by type and length.
+\end{enumerate}
+\end{document}

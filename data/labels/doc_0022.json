@@ -1,0 +1,33 @@
+{
+  "doc_id": "doc_0022",
+  "length_class": "medium",
+  "n_words": 4813,
+  "n_paragraphs": 102,
+  "n_chunks": 32,
+  "drift": true,
+  "drift_type": "stance",
+  "onset": {
+    "paragraph": 78,
+    "word": 3845,
+    "chunk": 25,
+    "relative_position": 0.799
+  },
+  "stance": {
+    "before": "supportive",
+    "after": "critical"
+  },
+  "base": {
+    "topic": "DB",
+    "title": "B-tree",
+    "source_type": "wikipedia"
+  },
+  "generation": {
+    "method": "llm_stance",
+    "prompt_id": "stance_v1",
+    "model": "Grok 4.7",
+    "seed": 4022
+  },
+  "validation": {
+    "human_checked": true
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "doc_id": "doc_0003",
+  "length_class": "medium",
+  "n_words": 4058,
+  "n_paragraphs": 78,
+  "n_chunks": 27,
+  "drift": true,
+  "drift_type": "abrupt",
+  "distance": "near",
+  "onset": {
+    "paragraph": 38,
+    "word": 2308,
+    "chunk": 15,
+    "relative_position": 0.569
+  },
+  "base": {
+    "topic": "OS",
+    "title": "Virtual memory",
+    "source_type": "wikipedia"
+  },
+  "foreign": {
+    "topic": "DB",
+    "title": "B-tree",
+    "source_type": "wikipedia"
+  },
+  "generation": {
+    "method": "paragraph_splice",
+    "seed": 1003
+  },
+  "validation": {
+    "human_checked": true
+  }
+}

@@ -1,0 +1,36 @@
+# Virtual environments
+.venv/
+.venv-pelt/
+
+# Python caches
+__pycache__/
+*.py[cod]
+*$py.class
+
+# IDE / OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Temporary files
+tmp/
+
+# LaTeX build artifacts
+*.aux
+*.log
+*.out
+*.toc
+*.synctex.gz
+*.fls
+*.fdb_latexmk
+
+# Model weights, optimizer states, checkpoints, and large tokenizers
+*.pt
+*.pth
+*.safetensors
+*.bin
+*.ckpt
+checkpoint_epoch_*/
+adapter/
+tokenizer.json

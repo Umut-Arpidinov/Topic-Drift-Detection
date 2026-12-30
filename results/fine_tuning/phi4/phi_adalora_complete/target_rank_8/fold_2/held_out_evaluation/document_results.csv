@@ -1,0 +1,16 @@
+doc_id,drift_type,length_class,gold,guess,outcome
+doc_0001,abrupt,short,8.0,8.0,localized
+doc_0003,abrupt,medium,15.0,5.0,wrong_location
+doc_0006,abrupt,long,73.0,3.0,wrong_location
+doc_0007,gradual,short,8.0,,no_alarm
+doc_0009,gradual,medium,22.0,12.0,wrong_location
+doc_0012,gradual,long,47.0,3.0,wrong_location
+doc_0013,entity,short,8.0,6.0,wrong_location
+doc_0015,entity,medium,28.0,30.0,wrong_location
+doc_0018,entity,long,47.0,3.0,wrong_location
+doc_0021,stance,medium,21.0,5.0,wrong_location
+doc_0022,stance,medium,25.0,6.0,wrong_location
+doc_0024,stance,long,47.0,3.0,wrong_location
+doc_0025,clean,short,,3.0,clean_false_alarm
+doc_0028,clean,medium,,15.0,clean_false_alarm
+doc_0029,clean,long,,6.0,clean_false_alarm

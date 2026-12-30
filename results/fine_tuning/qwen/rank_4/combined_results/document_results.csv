@@ -1,0 +1,31 @@
+fold,doc_id,drift_type,length_class,gold,guess,signed_error_chunks,flagged_chunks,outcome
+fold_2,doc_0001,abrupt,short,8.0,8.0,0.0,[8],localized
+fold_1,doc_0002,abrupt,short,5.0,5.0,0.0,"[5, 6, 7, 8]",localized
+fold_2,doc_0003,abrupt,medium,15.0,7.0,-8.0,"[7, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26]",wrong_location
+fold_1,doc_0004,abrupt,medium,30.0,30.0,0.0,"[30, 31, 32, 33, 34, 35, 36, 37, 38]",localized
+fold_1,doc_0005,abrupt,long,47.0,47.0,0.0,"[47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61]",localized
+fold_2,doc_0006,abrupt,long,73.0,44.0,-29.0,"[44, 45, 52, 53, 63, 67, 70, 72, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92]",wrong_location
+fold_2,doc_0007,gradual,short,8.0,9.0,1.0,[9],localized
+fold_1,doc_0008,gradual,short,7.0,8.0,1.0,[8],localized
+fold_2,doc_0009,gradual,medium,22.0,10.0,-12.0,"[10, 25, 26]",wrong_location
+fold_1,doc_0010,gradual,medium,24.0,24.0,0.0,"[24, 25, 26, 27]",localized
+fold_1,doc_0011,gradual,long,48.0,52.0,4.0,"[52, 53, 54]",wrong_location
+fold_2,doc_0012,gradual,long,47.0,44.0,-3.0,"[44, 45, 48, 49, 50, 51, 52, 53, 54, 55]",wrong_location
+fold_2,doc_0013,entity,short,8.0,8.0,0.0,[8],localized
+fold_1,doc_0014,entity,short,7.0,8.0,1.0,[8],localized
+fold_2,doc_0015,entity,medium,28.0,20.0,-8.0,"[20, 28, 29, 30, 31, 32, 33, 34]",wrong_location
+fold_1,doc_0016,entity,medium,26.0,27.0,1.0,"[27, 28, 30, 31]",localized
+fold_1,doc_0017,entity,long,48.0,51.0,3.0,"[51, 53, 56, 57]",wrong_location
+fold_2,doc_0018,entity,long,47.0,44.0,-3.0,"[44, 45, 50, 52, 53, 54, 56]",wrong_location
+fold_1,doc_0019,stance,short,7.0,,,[],no_alarm
+fold_1,doc_0020,stance,short,8.0,,,[],no_alarm
+fold_2,doc_0021,stance,medium,21.0,7.0,-14.0,"[7, 19, 22, 23]",wrong_location
+fold_2,doc_0022,stance,medium,25.0,21.0,-4.0,"[21, 27, 28]",wrong_location
+fold_1,doc_0023,stance,long,48.0,51.0,3.0,"[51, 52, 54, 55, 57]",wrong_location
+fold_2,doc_0024,stance,long,47.0,44.0,-3.0,"[44, 45, 48, 49, 50, 51, 52, 54, 55]",wrong_location
+fold_2,doc_0025,clean,short,,,,[],clean_correct
+fold_1,doc_0026,clean,short,,,,[],clean_correct
+fold_1,doc_0027,clean,medium,,,,[],clean_correct
+fold_2,doc_0028,clean,medium,,,,[],clean_correct
+fold_2,doc_0029,clean,long,,15.0,,"[15, 23, 28, 37, 41, 43, 44, 46, 48, 49, 51]",clean_false_alarm
+fold_1,doc_0030,clean,long,,39.0,,[39],clean_false_alarm

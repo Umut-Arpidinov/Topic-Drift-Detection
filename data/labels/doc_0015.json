@@ -1,0 +1,36 @@
+{
+  "doc_id": "doc_0015",
+  "length_class": "medium",
+  "n_words": 5341,
+  "n_paragraphs": 144,
+  "n_chunks": 35,
+  "drift": true,
+  "drift_type": "entity",
+  "onset": {
+    "paragraph": 95,
+    "word": 4310,
+    "chunk": 28,
+    "relative_position": 0.807
+  },
+  "entity_swap": {
+    "from": [
+      "PostgreSQL",
+      "Postgres"
+    ],
+    "to": "MongoDB"
+  },
+  "base": {
+    "topic": "DB",
+    "title": "PostgreSQL",
+    "source_type": "wikipedia"
+  },
+  "generation": {
+    "method": "llm_entity",
+    "prompt_id": "entity_v1",
+    "model": "Grok 4.7",
+    "seed": 3015
+  },
+  "validation": {
+    "human_checked": true
+  }
+}

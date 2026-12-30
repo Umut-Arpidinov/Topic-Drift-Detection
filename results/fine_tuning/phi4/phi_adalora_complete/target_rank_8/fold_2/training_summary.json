@@ -1,0 +1,26 @@
+{
+  "model": "microsoft/Phi-4-mini-instruct",
+  "method": "AdaLoRA",
+  "fold": "fold_2",
+  "init_r": 12,
+  "target_r": 8,
+  "optimizer_updates": 162,
+  "training_seconds_excluding_checkpoints": 3490.3603047350007,
+  "peak_allocated_gpu_gib": 8.36006212234497,
+  "initial_trainable_parameters": 3932928,
+  "initial_rank_budget": 768,
+  "target_rank_budget": 512,
+  "final_allocated_rank_budget": 512,
+  "epoch_losses_including_regularization": [
+    0.6867098860737882,
+    0.32827464815897817,
+    0.1836299745839237
+  ],
+  "epoch_task_losses": [
+    0.3182904624612459,
+    0.15926853144359027,
+    0.051803085238359095
+  ],
+  "final_adapter": "/kaggle/working/phi_adalora/target_rank_8/fold_2/checkpoint_epoch_3/adapter",
+  "test_evaluated": false
+}

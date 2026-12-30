@@ -1,0 +1,240 @@
+{
+  "experiment_hash": "703da3557e831bc0bd1982e8fff58c688756d2e3ab511a8daef36b4ff153d4d4",
+  "verified_judgments": 429,
+  "fold": "fold_1",
+  "rank": 16,
+  "prediction_rule": "first inconsistent eligible chunk; zero-based",
+  "tolerance_chunks": 1,
+  "metrics": {
+    "n_documents": 15,
+    "n_drift": 12,
+    "n_clean": 3,
+    "localized": 9,
+    "wrong_location": 2,
+    "no_alarm": 1,
+    "clean_false_alarm": 0,
+    "clean_correct": 3,
+    "document_precision": 1.0,
+    "document_recall": 0.9166666666666666,
+    "document_f1": 0.9565217391304348,
+    "drift_localization_rate": 0.75,
+    "clean_false_alarm_rate": 0.0,
+    "overall_success_rate": 0.8
+  },
+  "documents": [
+    {
+      "doc_id": "doc_0002",
+      "drift_type": "abrupt",
+      "length_class": "short",
+      "gold": 5,
+      "guess": 5,
+      "outcome": "localized",
+      "flagged_chunks": [
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "doc_id": "doc_0004",
+      "drift_type": "abrupt",
+      "length_class": "medium",
+      "gold": 30,
+      "guess": 25,
+      "outcome": "wrong_location",
+      "flagged_chunks": [
+        25,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38
+      ]
+    },
+    {
+      "doc_id": "doc_0005",
+      "drift_type": "abrupt",
+      "length_class": "long",
+      "gold": 47,
+      "guess": 47,
+      "outcome": "localized",
+      "flagged_chunks": [
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61
+      ]
+    },
+    {
+      "doc_id": "doc_0008",
+      "drift_type": "gradual",
+      "length_class": "short",
+      "gold": 7,
+      "guess": 8,
+      "outcome": "localized",
+      "flagged_chunks": [
+        8,
+        9
+      ]
+    },
+    {
+      "doc_id": "doc_0010",
+      "drift_type": "gradual",
+      "length_class": "medium",
+      "gold": 24,
+      "guess": 24,
+      "outcome": "localized",
+      "flagged_chunks": [
+        24,
+        25,
+        26,
+        27
+      ]
+    },
+    {
+      "doc_id": "doc_0011",
+      "drift_type": "gradual",
+      "length_class": "long",
+      "gold": 48,
+      "guess": 50,
+      "outcome": "wrong_location",
+      "flagged_chunks": [
+        50,
+        51,
+        52,
+        53,
+        54,
+        55
+      ]
+    },
+    {
+      "doc_id": "doc_0014",
+      "drift_type": "entity",
+      "length_class": "short",
+      "gold": 7,
+      "guess": 8,
+      "outcome": "localized",
+      "flagged_chunks": [
+        8
+      ]
+    },
+    {
+      "doc_id": "doc_0016",
+      "drift_type": "entity",
+      "length_class": "medium",
+      "gold": 26,
+      "guess": 25,
+      "outcome": "localized",
+      "flagged_chunks": [
+        25,
+        27,
+        28,
+        29,
+        30,
+        31
+      ]
+    },
+    {
+      "doc_id": "doc_0017",
+      "drift_type": "entity",
+      "length_class": "long",
+      "gold": 48,
+      "guess": 48,
+      "outcome": "localized",
+      "flagged_chunks": [
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        55,
+        56,
+        57
+      ]
+    },
+    {
+      "doc_id": "doc_0019",
+      "drift_type": "stance",
+      "length_class": "short",
+      "gold": 7,
+      "guess": null,
+      "outcome": "no_alarm",
+      "flagged_chunks": []
+    },
+    {
+      "doc_id": "doc_0020",
+      "drift_type": "stance",
+      "length_class": "short",
+      "gold": 8,
+      "guess": 8,
+      "outcome": "localized",
+      "flagged_chunks": [
+        8
+      ]
+    },
+    {
+      "doc_id": "doc_0023",
+      "drift_type": "stance",
+      "length_class": "long",
+      "gold": 48,
+      "guess": 48,
+      "outcome": "localized",
+      "flagged_chunks": [
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57
+      ]
+    },
+    {
+      "doc_id": "doc_0026",
+      "drift_type": "clean",
+      "length_class": "short",
+      "gold": null,
+      "guess": null,
+      "outcome": "clean_correct",
+      "flagged_chunks": []
+    },
+    {
+      "doc_id": "doc_0027",
+      "drift_type": "clean",
+      "length_class": "medium",
+      "gold": null,
+      "guess": null,
+      "outcome": "clean_correct",
+      "flagged_chunks": []
+    },
+    {
+      "doc_id": "doc_0030",
+      "drift_type": "clean",
+      "length_class": "long",
+      "gold": null,
+      "guess": null,
+      "outcome": "clean_correct",
+      "flagged_chunks": []
+    }
+  ]
+}

@@ -1,0 +1,915 @@
+{
+  "method": "pelt",
+  "embedding_model": "BAAI/bge-small-en-v1.5",
+  "chunk_size": 150,
+  "input_policy": "complete 150-word chunks; incomplete final chunk discarded",
+  "signal": "cosine similarity between consecutive chunk embeddings",
+  "settings": {
+    "model": "l2",
+    "min_size": 2,
+    "jump": 1
+  },
+  "selection_policy": "first internal breakpoint; final endpoint excluded",
+  "chunk_mapping": "internal signal breakpoint + 1",
+  "tolerance_chunks": 1,
+  "provenance": "First guesses recovered from saved notebook output; evaluation recomputed with the notebook evaluator and current manifest. Detector was not rerun.",
+  "unavailable_artifacts": [
+    "full similarity signals",
+    "all internal breakpoints",
+    "original execution timestamp",
+    "verified original runtime versions"
+  ],
+  "saved_at_utc": "2026-10-20T12:31:53.187576+00:00",
+  "seed": null,
+  "prompt_id": null,
+  "configurations": [
+    {
+      "penalty": 0.01,
+      "tolerance_chunks": 1,
+      "counts": {
+        "tp": 15,
+        "fp": 0,
+        "fn": 9,
+        "tn": 6,
+        "localized": 2,
+        "wrong_location": 13,
+        "no_alarm": 9,
+        "clean_false_alarm": 0,
+        "clean_correct": 6
+      },
+      "metrics": {
+        "document_precision": 1.0,
+        "document_recall": 0.625,
+        "document_f1": 0.7692307692307693,
+        "clean_false_alarm_rate": 0.0,
+        "drift_localization_rate": 0.08333333333333333,
+        "overall_success_rate": 0.26666666666666666
+      },
+      "undefined_metric_policy": "A zero denominator produces null (undefined).",
+      "documents": [
+        {
+          "doc_id": "doc_0001",
+          "drift_type": "abrupt",
+          "length_class": "short",
+          "guess": 7,
+          "gold": 8,
+          "absolute_error_chunks": 1,
+          "outcome": "localized"
+        },
+        {
+          "doc_id": "doc_0002",
+          "drift_type": "abrupt",
+          "length_class": "short",
+          "guess": 6,
+          "gold": 5,
+          "absolute_error_chunks": 1,
+          "outcome": "localized"
+        },
+        {
+          "doc_id": "doc_0003",
+          "drift_type": "abrupt",
+          "length_class": "medium",
+          "guess": 19,
+          "gold": 15,
+          "absolute_error_chunks": 4,
+          "outcome": "wrong_location"
+        },
+        {
+          "doc_id": "doc_0004",
+          "drift_type": "abrupt",
+          "length_class": "medium",
+          "guess": 15,
+          "gold": 30,
+          "absolute_error_chunks": 15,
+          "outcome": "wrong_location"
+        },
+        {
+          "doc_id": "doc_0005",
+          "drift_type": "abrupt",
+          "length_class": "long",
+          "guess": 20,
+          "gold": 47,
+          "absolute_error_chunks": 27,
+          "outcome": "wrong_location"
+        },
+        {
+          "doc_id": "doc_0006",
+          "drift_type": "abrupt",
+          "length_class": "long",
+          "guess": 40,
+          "gold": 73,
+          "absolute_error_chunks": 33,
+          "outcome": "wrong_location"
+        },
+        {
+          "doc_id": "doc_0007",
+          "drift_type": "gradual",
+          "length_class": "short",
+          "guess": null,
+          "gold": 8,
+          "absolute_error_chunks": null,
+          "outcome": "no_alarm"
+        },
+        {
+          "doc_id": "doc_0008",
+          "drift_type": "gradual",
+          "length_class": "short",
+          "guess": null,
+          "gold": 7,
+          "absolute_error_chunks": null,
+          "outcome": "no_alarm"
+        },
+        {
+          "doc_id": "doc_0009",
+          "drift_type": "gradual",
+          "length_class": "medium",
+          "guess": null,
+          "gold": 22,
+          "absolute_error_chunks": null,
+          "outcome": "no_alarm"
+        },
+        {
+          "doc_id": "doc_0010",
+          "drift_type": "gradual",
+          "length_class": "medium",
+          "guess": null,
+          "gold": 24,
+          "absolute_error_chunks": null,
+          "outcome": "no_alarm"
+        },
+        {
+          "doc_id": "doc_0011",
+          "drift_type": "gradual",
+          "length_class": "long",
+          "guess": 20,
+          "gold": 48,
+          "absolute_error_chunks": 28,
+          "outcome": "wrong_location"
+        },
+        {
+          "doc_id": "doc_0012",
+          "drift_type": "gradual",
+          "length_class": "long",
+          "guess": 40,
+          "gold": 47,
+          "absolute_error_chunks": 7,
+          "outcome": "wrong_location"
+        },
+        {
+          "doc_id": "doc_0013",
+          "drift_type": "entity",
+          "length_class": "short",
+          "guess": null,
+          "gold": 8,
+          "absolute_error_chunks": null,
+          "outcome": "no_alarm"
+        },
+        {
+          "doc_id": "doc_0014",
+          "drift_type": "entity",
+          "length_class": "short",
+          "guess": null,
+          "gold": 7,
+          "absolute_error_chunks": null,
+          "outcome": "no_alarm"
+        },
+        {
+          "doc_id": "doc_0015",
+          "drift_type": "entity",
+          "length_class": "medium",
+          "guess": 9,
+          "gold": 28,
+          "absolute_error_chunks": 19,
+          "outcome": "wrong_location"
+        },
+        {
+          "doc_id": "doc_0016",
+          "drift_type": "entity",
+          "length_class": "medium",
+          "guess": 15,
+          "gold": 26,
+          "absolute_error_chunks": 11,
+          "outcome": "wrong_location"
+        },
+        {
+          "doc_id": "doc_0017",
+          "drift_type": "entity",
+          "length_class": "long",
+          "guess": 20,
+          "gold": 48,
+          "absolute_error_chunks": 28,
+          "outcome": "wrong_location"
+        },
+        {
+          "doc_id": "doc_0018",
+          "drift_type": "entity",
+          "length_class": "long",
+          "guess": 40,
+          "gold": 47,
+          "absolute_error_chunks": 7,
+          "outcome": "wrong_location"
+        },
+        {
+          "doc_id": "doc_0019",
+          "drift_type": "stance",
+          "length_class": "short",
+          "guess": null,
+          "gold": 7,
+          "absolute_error_chunks": null,
+          "outcome": "no_alarm"
+        },
+        {
+          "doc_id": "doc_0020",
+          "drift_type": "stance",
+          "length_class": "short",
+          "guess": null,
+          "gold": 8,
+          "absolute_error_chunks": null,
+          "outcome": "no_alarm"
+        },
+        {
+          "doc_id": "doc_0021",
+          "drift_type": "stance",
+          "length_class": "medium",
+          "guess": null,
+          "gold": 21,
+          "absolute_error_chunks": null,
+          "outcome": "no_alarm"
+        },
+        {
+          "doc_id": "doc_0022",
+          "drift_type": "stance",
+          "length_class": "medium",
+          "guess": 4,
+          "gold": 25,
+          "absolute_error_chunks": 21,
+          "outcome": "wrong_location"
+        },
+        {
+          "doc_id": "doc_0023",
+          "drift_type": "stance",
+          "length_class": "long",
+          "guess": 20,
+          "gold": 48,
+          "absolute_error_chunks": 28,
+          "outcome": "wrong_location"
+        },
+        {
+          "doc_id": "doc_0024",
+          "drift_type": "stance",
+          "length_class": "long",
+          "guess": 40,
+          "gold": 47,
+          "absolute_error_chunks": 7,
+          "outcome": "wrong_location"
+        },
+        {
+          "doc_id": "doc_0025",
+          "drift_type": "clean",
+          "length_class": "short",
+          "guess": null,
+          "gold": null,
+          "absolute_error_chunks": null,
+          "outcome": "clean_correct"
+        },
+        {
+          "doc_id": "doc_0026",
+          "drift_type": "clean",
+          "length_class": "short",
+          "guess": null,
+          "gold": null,
+          "absolute_error_chunks": null,
+          "outcome": "clean_correct"
+        },
+        {
+          "doc_id": "doc_0027",
+          "drift_type": "clean",
+          "length_class": "medium",
+          "guess": null,
+          "gold": null,
+          "absolute_error_chunks": null,
+          "outcome": "clean_correct"
+        },
+        {
+          "doc_id": "doc_0028",
+          "drift_type": "clean",
+          "length_class": "medium",
+          "guess": null,
+          "gold": null,
+          "absolute_error_chunks": null,
+          "outcome": "clean_correct"
+        },
+        {
+          "doc_id": "doc_0029",
+          "drift_type": "clean",
+          "length_class": "long",
+          "guess": null,
+          "gold": null,
+          "absolute_error_chunks": null,
+          "outcome": "clean_correct"
+        },
+        {
+          "doc_id": "doc_0030",
+          "drift_type": "clean",
+          "length_class": "long",
+          "guess": null,
+          "gold": null,
+          "absolute_error_chunks": null,
+          "outcome": "clean_correct"
+        }
+      ]
+    },
+    {
+      "penalty": 0.1,
+      "tolerance_chunks": 1,
+      "counts": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 24,
+        "tn": 6,
+        "localized": 0,
+        "wrong_location": 0,
+        "no_alarm": 24,
+        "clean_false_alarm": 0,
+        "clean_correct": 6
+      },
+      "metrics": {
+        "document_precision": null,
+        "document_recall": 0.0,
+        "document_f1": 0.0,
+        "clean_false_alarm_rate": 0.0,
+        "drift_localization_rate": 0.0,
+        "overall_success_rate": 0.2
+      },
+      "undefined_metric_policy": "A zero denominator produces null (undefined).",
+      "documents": [
+        {
+          "doc_id": "doc_0001",
+          "drift_type": "abrupt",
+          "length_class": "short",
+          "guess": null,
+          "gold": 8,
+          "absolute_error_chunks": null,
+          "outcome": "no_alarm"
+        },
+        {
+          "doc_id": "doc_0002",
+          "drift_type": "abrupt",
+          "length_class": "short",
+          "guess": null,
+          "gold": 5,
+          "absolute_error_chunks": null,
+          "outcome": "no_alarm"
+        },
+        {
+          "doc_id": "doc_0003",
+          "drift_type": "abrupt",
+          "length_class": "medium",
+          "guess": null,
+          "gold": 15,
+          "absolute_error_chunks": null,
+          "outcome": "no_alarm"
+        },
+        {
+          "doc_id": "doc_0004",
+          "drift_type": "abrupt",
+          "length_class": "medium",
+          "guess": null,
+          "gold": 30,
+          "absolute_error_chunks": null,
+          "outcome": "no_alarm"
+        },
+        {
+          "doc_id": "doc_0005",
+          "drift_type": "abrupt",
+          "length_class": "long",
+          "guess": null,
+          "gold": 47,
+          "absolute_error_chunks": null,
+          "outcome": "no_alarm"
+        },
+        {
+          "doc_id": "doc_0006",
+          "drift_type": "abrupt",
+          "length_class": "long",
+          "guess": null,
+          "gold": 73,
+          "absolute_error_chunks": null,
+          "outcome": "no_alarm"
+        },
+        {
+          "doc_id": "doc_0007",
+          "drift_type": "gradual",
+          "length_class": "short",
+          "guess": null,
+          "gold": 8,
+          "absolute_error_chunks": null,
+          "outcome": "no_alarm"
+        },
+        {
+          "doc_id": "doc_0008",
+          "drift_type": "gradual",
+          "length_class": "short",
+          "guess": null,
+          "gold": 7,
+          "absolute_error_chunks": null,
+          "outcome": "no_alarm"
+        },
+        {
+          "doc_id": "doc_0009",
+          "drift_type": "gradual",
+          "length_class": "medium",
+          "guess": null,
+          "gold": 22,
+          "absolute_error_chunks": null,
+          "outcome": "no_alarm"
+        },
+        {
+          "doc_id": "doc_0010",
+          "drift_type": "gradual",
+          "length_class": "medium",
+          "guess": null,
+          "gold": 24,
+          "absolute_error_chunks": null,
+          "outcome": "no_alarm"
+        },
+        {
+          "doc_id": "doc_0011",
+          "drift_type": "gradual",
+          "length_class": "long",
+          "guess": null,
+          "gold": 48,
+          "absolute_error_chunks": null,
+          "outcome": "no_alarm"
+        },
+        {
+          "doc_id": "doc_0012",
+          "drift_type": "gradual",
+          "length_class": "long",
+          "guess": null,
+          "gold": 47,
+          "absolute_error_chunks": null,
+          "outcome": "no_alarm"
+        },
+        {
+          "doc_id": "doc_0013",
+          "drift_type": "entity",
+          "length_class": "short",
+          "guess": null,
+          "gold": 8,
+          "absolute_error_chunks": null,
+          "outcome": "no_alarm"
+        },
+        {
+          "doc_id": "doc_0014",
+          "drift_type": "entity",
+          "length_class": "short",
+          "guess": null,
+          "gold": 7,
+          "absolute_error_chunks": null,
+          "outcome": "no_alarm"
+        },
+        {
+          "doc_id": "doc_0015",
+          "drift_type": "entity",
+          "length_class": "medium",
+          "guess": null,
+          "gold": 28,
+          "absolute_error_chunks": null,
+          "outcome": "no_alarm"
+        },
+        {
+          "doc_id": "doc_0016",
+          "drift_type": "entity",
+          "length_class": "medium",
+          "guess": null,
+          "gold": 26,
+          "absolute_error_chunks": null,
+          "outcome": "no_alarm"
+        },
+        {
+          "doc_id": "doc_0017",
+          "drift_type": "entity",
+          "length_class": "long",
+          "guess": null,
+          "gold": 48,
+          "absolute_error_chunks": null,
+          "outcome": "no_alarm"
+        },
+        {
+          "doc_id": "doc_0018",
+          "drift_type": "entity",
+          "length_class": "long",
+          "guess": null,
+          "gold": 47,
+          "absolute_error_chunks": null,
+          "outcome": "no_alarm"
+        },
+        {
+          "doc_id": "doc_0019",
+          "drift_type": "stance",
+          "length_class": "short",
+          "guess": null,
+          "gold": 7,
+          "absolute_error_chunks": null,
+          "outcome": "no_alarm"
+        },
+        {
+          "doc_id": "doc_0020",
+          "drift_type": "stance",
+          "length_class": "short",
+          "guess": null,
+          "gold": 8,
+          "absolute_error_chunks": null,
+          "outcome": "no_alarm"
+        },
+        {
+          "doc_id": "doc_0021",
+          "drift_type": "stance",
+          "length_class": "medium",
+          "guess": null,
+          "gold": 21,
+          "absolute_error_chunks": null,
+          "outcome": "no_alarm"
+        },
+        {
+          "doc_id": "doc_0022",
+          "drift_type": "stance",
+          "length_class": "medium",
+          "guess": null,
+          "gold": 25,
+          "absolute_error_chunks": null,
+          "outcome": "no_alarm"
+        },
+        {
+          "doc_id": "doc_0023",
+          "drift_type": "stance",
+          "length_class": "long",
+          "guess": null,
+          "gold": 48,
+          "absolute_error_chunks": null,
+          "outcome": "no_alarm"
+        },
+        {
+          "doc_id": "doc_0024",
+          "drift_type": "stance",
+          "length_class": "long",
+          "guess": null,
+          "gold": 47,
+          "absolute_error_chunks": null,
+          "outcome": "no_alarm"
+        },
+        {
+          "doc_id": "doc_0025",
+          "drift_type": "clean",
+          "length_class": "short",
+          "guess": null,
+          "gold": null,
+          "absolute_error_chunks": null,
+          "outcome": "clean_correct"
+        },
+        {
+          "doc_id": "doc_0026",
+          "drift_type": "clean",
+          "length_class": "short",
+          "guess": null,
+          "gold": null,
+          "absolute_error_chunks": null,
+          "outcome": "clean_correct"
+        },
+        {
+          "doc_id": "doc_0027",
+          "drift_type": "clean",
+          "length_class": "medium",
+          "guess": null,
+          "gold": null,
+          "absolute_error_chunks": null,
+          "outcome": "clean_correct"
+        },
+        {
+          "doc_id": "doc_0028",
+          "drift_type": "clean",
+          "length_class": "medium",
+          "guess": null,
+          "gold": null,
+          "absolute_error_chunks": null,
+          "outcome": "clean_correct"
+        },
+        {
+          "doc_id": "doc_0029",
+          "drift_type": "clean",
+          "length_class": "long",
+          "guess": null,
+          "gold": null,
+          "absolute_error_chunks": null,
+          "outcome": "clean_correct"
+        },
+        {
+          "doc_id": "doc_0030",
+          "drift_type": "clean",
+          "length_class": "long",
+          "guess": null,
+          "gold": null,
+          "absolute_error_chunks": null,
+          "outcome": "clean_correct"
+        }
+      ]
+    },
+    {
+      "penalty": 0.5,
+      "tolerance_chunks": 1,
+      "counts": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 24,
+        "tn": 6,
+        "localized": 0,
+        "wrong_location": 0,
+        "no_alarm": 24,
+        "clean_false_alarm": 0,
+        "clean_correct": 6
+      },
+      "metrics": {
+        "document_precision": null,
+        "document_recall": 0.0,
+        "document_f1": 0.0,
+        "clean_false_alarm_rate": 0.0,
+        "drift_localization_rate": 0.0,
+        "overall_success_rate": 0.2
+      },
+      "undefined_metric_policy": "A zero denominator produces null (undefined).",
+      "documents": [
+        {
+          "doc_id": "doc_0001",
+          "drift_type": "abrupt",
+          "length_class": "short",
+          "guess": null,
+          "gold": 8,
+          "absolute_error_chunks": null,
+          "outcome": "no_alarm"
+        },
+        {
+          "doc_id": "doc_0002",
+          "drift_type": "abrupt",
+          "length_class": "short",
+          "guess": null,
+          "gold": 5,
+          "absolute_error_chunks": null,
+          "outcome": "no_alarm"
+        },
+        {
+          "doc_id": "doc_0003",
+          "drift_type": "abrupt",
+          "length_class": "medium",
+          "guess": null,
+          "gold": 15,
+          "absolute_error_chunks": null,
+          "outcome": "no_alarm"
+        },
+        {
+          "doc_id": "doc_0004",
+          "drift_type": "abrupt",
+          "length_class": "medium",
+          "guess": null,
+          "gold": 30,
+          "absolute_error_chunks": null,
+          "outcome": "no_alarm"
+        },
+        {
+          "doc_id": "doc_0005",
+          "drift_type": "abrupt",
+          "length_class": "long",
+          "guess": null,
+          "gold": 47,
+          "absolute_error_chunks": null,
+          "outcome": "no_alarm"
+        },
+        {
+          "doc_id": "doc_0006",
+          "drift_type": "abrupt",
+          "length_class": "long",
+          "guess": null,
+          "gold": 73,
+          "absolute_error_chunks": null,
+          "outcome": "no_alarm"
+        },
+        {
+          "doc_id": "doc_0007",
+          "drift_type": "gradual",
+          "length_class": "short",
+          "guess": null,
+          "gold": 8,
+          "absolute_error_chunks": null,
+          "outcome": "no_alarm"
+        },
+        {
+          "doc_id": "doc_0008",
+          "drift_type": "gradual",
+          "length_class": "short",
+          "guess": null,
+          "gold": 7,
+          "absolute_error_chunks": null,
+          "outcome": "no_alarm"
+        },
+        {
+          "doc_id": "doc_0009",
+          "drift_type": "gradual",
+          "length_class": "medium",
+          "guess": null,
+          "gold": 22,
+          "absolute_error_chunks": null,
+          "outcome": "no_alarm"
+        },
+        {
+          "doc_id": "doc_0010",
+          "drift_type": "gradual",
+          "length_class": "medium",
+          "guess": null,
+          "gold": 24,
+          "absolute_error_chunks": null,
+          "outcome": "no_alarm"
+        },
+        {
+          "doc_id": "doc_0011",
+          "drift_type": "gradual",
+          "length_class": "long",
+          "guess": null,
+          "gold": 48,
+          "absolute_error_chunks": null,
+          "outcome": "no_alarm"
+        },
+        {
+          "doc_id": "doc_0012",
+          "drift_type": "gradual",
+          "length_class": "long",
+          "guess": null,
+          "gold": 47,
+          "absolute_error_chunks": null,
+          "outcome": "no_alarm"
+        },
+        {
+          "doc_id": "doc_0013",
+          "drift_type": "entity",
+          "length_class": "short",
+          "guess": null,
+          "gold": 8,
+          "absolute_error_chunks": null,
+          "outcome": "no_alarm"
+        },
+        {
+          "doc_id": "doc_0014",
+          "drift_type": "entity",
+          "length_class": "short",
+          "guess": null,
+          "gold": 7,
+          "absolute_error_chunks": null,
+          "outcome": "no_alarm"
+        },
+        {
+          "doc_id": "doc_0015",
+          "drift_type": "entity",
+          "length_class": "medium",
+          "guess": null,
+          "gold": 28,
+          "absolute_error_chunks": null,
+          "outcome": "no_alarm"
+        },
+        {
+          "doc_id": "doc_0016",
+          "drift_type": "entity",
+          "length_class": "medium",
+          "guess": null,
+          "gold": 26,
+          "absolute_error_chunks": null,
+          "outcome": "no_alarm"
+        },
+        {
+          "doc_id": "doc_0017",
+          "drift_type": "entity",
+          "length_class": "long",
+          "guess": null,
+          "gold": 48,
+          "absolute_error_chunks": null,
+          "outcome": "no_alarm"
+        },
+        {
+          "doc_id": "doc_0018",
+          "drift_type": "entity",
+          "length_class": "long",
+          "guess": null,
+          "gold": 47,
+          "absolute_error_chunks": null,
+          "outcome": "no_alarm"
+        },
+        {
+          "doc_id": "doc_0019",
+          "drift_type": "stance",
+          "length_class": "short",
+          "guess": null,
+          "gold": 7,
+          "absolute_error_chunks": null,
+          "outcome": "no_alarm"
+        },
+        {
+          "doc_id": "doc_0020",
+          "drift_type": "stance",
+          "length_class": "short",
+          "guess": null,
+          "gold": 8,
+          "absolute_error_chunks": null,
+          "outcome": "no_alarm"
+        },
+        {
+          "doc_id": "doc_0021",
+          "drift_type": "stance",
+          "length_class": "medium",
+          "guess": null,
+          "gold": 21,
+          "absolute_error_chunks": null,
+          "outcome": "no_alarm"
+        },
+        {
+          "doc_id": "doc_0022",
+          "drift_type": "stance",
+          "length_class": "medium",
+          "guess": null,
+          "gold": 25,
+          "absolute_error_chunks": null,
+          "outcome": "no_alarm"
+        },
+        {
+          "doc_id": "doc_0023",
+          "drift_type": "stance",
+          "length_class": "long",
+          "guess": null,
+          "gold": 48,
+          "absolute_error_chunks": null,
+          "outcome": "no_alarm"
+        },
+        {
+          "doc_id": "doc_0024",
+          "drift_type": "stance",
+          "length_class": "long",
+          "guess": null,
+          "gold": 47,
+          "absolute_error_chunks": null,
+          "outcome": "no_alarm"
+        },
+        {
+          "doc_id": "doc_0025",
+          "drift_type": "clean",
+          "length_class": "short",
+          "guess": null,
+          "gold": null,
+          "absolute_error_chunks": null,
+          "outcome": "clean_correct"
+        },
+        {
+          "doc_id": "doc_0026",
+          "drift_type": "clean",
+          "length_class": "short",
+          "guess": null,
+          "gold": null,
+          "absolute_error_chunks": null,
+          "outcome": "clean_correct"
+        },
+        {
+          "doc_id": "doc_0027",
+          "drift_type": "clean",
+          "length_class": "medium",
+          "guess": null,
+          "gold": null,
+          "absolute_error_chunks": null,
+          "outcome": "clean_correct"
+        },
+        {
+          "doc_id": "doc_0028",
+          "drift_type": "clean",
+          "length_class": "medium",
+          "guess": null,
+          "gold": null,
+          "absolute_error_chunks": null,
+          "outcome": "clean_correct"
+        },
+        {
+          "doc_id": "doc_0029",
+          "drift_type": "clean",
+          "length_class": "long",
+          "guess": null,
+          "gold": null,
+          "absolute_error_chunks": null,
+          "outcome": "clean_correct"
+        },
+        {
+          "doc_id": "doc_0030",
+          "drift_type": "clean",
+          "length_class": "long",
+          "guess": null,
+          "gold": null,
+          "absolute_error_chunks": null,
+          "outcome": "clean_correct"
+        }
+      ]
+    }
+  ]
+}

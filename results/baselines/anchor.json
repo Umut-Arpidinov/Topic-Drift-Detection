@@ -1,0 +1,254 @@
+{
+  "method": "anchor",
+  "model": "BAAI/bge-small-en-v1.5",
+  "chunk_size": 150,
+  "anchor_chunks": 3,
+  "window_fraction": 0.2,
+  "threshold": "mean - 3 * std",
+  "tolerance_chunks": 1,
+  "correct": 4,
+  "false_alarms": 3,
+  "missed": 23,
+  "documents": [
+    {
+      "doc_id": "doc_0001",
+      "drift_type": "abrupt",
+      "length_class": "short",
+      "guess": 3,
+      "gold": 8,
+      "correct": false
+    },
+    {
+      "doc_id": "doc_0002",
+      "drift_type": "abrupt",
+      "length_class": "short",
+      "guess": 3,
+      "gold": 5,
+      "correct": false
+    },
+    {
+      "doc_id": "doc_0003",
+      "drift_type": "abrupt",
+      "length_class": "medium",
+      "guess": 17,
+      "gold": 15,
+      "correct": false
+    },
+    {
+      "doc_id": "doc_0004",
+      "drift_type": "abrupt",
+      "length_class": "medium",
+      "guess": 31,
+      "gold": 30,
+      "correct": true
+    },
+    {
+      "doc_id": "doc_0005",
+      "drift_type": "abrupt",
+      "length_class": "long",
+      "guess": null,
+      "gold": 47,
+      "correct": false
+    },
+    {
+      "doc_id": "doc_0006",
+      "drift_type": "abrupt",
+      "length_class": "long",
+      "guess": 76,
+      "gold": 73,
+      "correct": false
+    },
+    {
+      "doc_id": "doc_0007",
+      "drift_type": "gradual",
+      "length_class": "short",
+      "guess": 5,
+      "gold": 8,
+      "correct": false
+    },
+    {
+      "doc_id": "doc_0008",
+      "drift_type": "gradual",
+      "length_class": "short",
+      "guess": 4,
+      "gold": 7,
+      "correct": false
+    },
+    {
+      "doc_id": "doc_0009",
+      "drift_type": "gradual",
+      "length_class": "medium",
+      "guess": 10,
+      "gold": 22,
+      "correct": false
+    },
+    {
+      "doc_id": "doc_0010",
+      "drift_type": "gradual",
+      "length_class": "medium",
+      "guess": 26,
+      "gold": 24,
+      "correct": false
+    },
+    {
+      "doc_id": "doc_0011",
+      "drift_type": "gradual",
+      "length_class": "long",
+      "guess": null,
+      "gold": 48,
+      "correct": false
+    },
+    {
+      "doc_id": "doc_0012",
+      "drift_type": "gradual",
+      "length_class": "long",
+      "guess": 53,
+      "gold": 47,
+      "correct": false
+    },
+    {
+      "doc_id": "doc_0013",
+      "drift_type": "entity",
+      "length_class": "short",
+      "guess": 3,
+      "gold": 8,
+      "correct": false
+    },
+    {
+      "doc_id": "doc_0014",
+      "drift_type": "entity",
+      "length_class": "short",
+      "guess": 4,
+      "gold": 7,
+      "correct": false
+    },
+    {
+      "doc_id": "doc_0015",
+      "drift_type": "entity",
+      "length_class": "medium",
+      "guess": 9,
+      "gold": 28,
+      "correct": false
+    },
+    {
+      "doc_id": "doc_0016",
+      "drift_type": "entity",
+      "length_class": "medium",
+      "guess": null,
+      "gold": 26,
+      "correct": false
+    },
+    {
+      "doc_id": "doc_0017",
+      "drift_type": "entity",
+      "length_class": "long",
+      "guess": null,
+      "gold": 48,
+      "correct": false
+    },
+    {
+      "doc_id": "doc_0018",
+      "drift_type": "entity",
+      "length_class": "long",
+      "guess": null,
+      "gold": 47,
+      "correct": false
+    },
+    {
+      "doc_id": "doc_0019",
+      "drift_type": "stance",
+      "length_class": "short",
+      "guess": 3,
+      "gold": 7,
+      "correct": false
+    },
+    {
+      "doc_id": "doc_0020",
+      "drift_type": "stance",
+      "length_class": "short",
+      "guess": 2,
+      "gold": 8,
+      "correct": false
+    },
+    {
+      "doc_id": "doc_0021",
+      "drift_type": "stance",
+      "length_class": "medium",
+      "guess": null,
+      "gold": 21,
+      "correct": false
+    },
+    {
+      "doc_id": "doc_0022",
+      "drift_type": "stance",
+      "length_class": "medium",
+      "guess": 16,
+      "gold": 25,
+      "correct": false
+    },
+    {
+      "doc_id": "doc_0023",
+      "drift_type": "stance",
+      "length_class": "long",
+      "guess": null,
+      "gold": 48,
+      "correct": false
+    },
+    {
+      "doc_id": "doc_0024",
+      "drift_type": "stance",
+      "length_class": "long",
+      "guess": null,
+      "gold": 47,
+      "correct": false
+    },
+    {
+      "doc_id": "doc_0025",
+      "drift_type": "clean",
+      "length_class": "short",
+      "guess": 3,
+      "gold": null,
+      "correct": false
+    },
+    {
+      "doc_id": "doc_0026",
+      "drift_type": "clean",
+      "length_class": "short",
+      "guess": 3,
+      "gold": null,
+      "correct": false
+    },
+    {
+      "doc_id": "doc_0027",
+      "drift_type": "clean",
+      "length_class": "medium",
+      "guess": 23,
+      "gold": null,
+      "correct": false
+    },
+    {
+      "doc_id": "doc_0028",
+      "drift_type": "clean",
+      "length_class": "medium",
+      "guess": null,
+      "gold": null,
+      "correct": true
+    },
+    {
+      "doc_id": "doc_0029",
+      "drift_type": "clean",
+      "length_class": "long",
+      "guess": null,
+      "gold": null,
+      "correct": true
+    },
+    {
+      "doc_id": "doc_0030",
+      "drift_type": "clean",
+      "length_class": "long",
+      "guess": null,
+      "gold": null,
+      "correct": true
+    }
+  ]
+}

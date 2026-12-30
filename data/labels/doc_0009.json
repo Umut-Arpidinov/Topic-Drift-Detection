@@ -1,0 +1,110 @@
+{
+  "doc_id": "doc_0009",
+  "length_class": "medium",
+  "n_words": 4147,
+  "n_paragraphs": 97,
+  "n_chunks": 27,
+  "drift": true,
+  "drift_type": "gradual",
+  "distance": "near",
+  "onset": {
+    "paragraph": 79,
+    "word": 3433,
+    "chunk": 22,
+    "relative_position": 0.828
+  },
+  "schedule": [
+    {
+      "paragraph": 79,
+      "mix": 0.2
+    },
+    {
+      "paragraph": 80,
+      "mix": 0.3
+    },
+    {
+      "paragraph": 81,
+      "mix": 0.5
+    },
+    {
+      "paragraph": 82,
+      "mix": 0.7
+    },
+    {
+      "paragraph": 83,
+      "mix": 0.85
+    },
+    {
+      "paragraph": 84,
+      "mix": 0.95
+    },
+    {
+      "paragraph": 85,
+      "mix": 1.0
+    },
+    {
+      "paragraph": 86,
+      "mix": 1.0
+    },
+    {
+      "paragraph": 87,
+      "mix": 1.0
+    },
+    {
+      "paragraph": 88,
+      "mix": 1.0
+    },
+    {
+      "paragraph": 89,
+      "mix": 1.0
+    },
+    {
+      "paragraph": 90,
+      "mix": 1.0
+    },
+    {
+      "paragraph": 91,
+      "mix": 1.0
+    },
+    {
+      "paragraph": 92,
+      "mix": 1.0
+    },
+    {
+      "paragraph": 93,
+      "mix": 1.0
+    },
+    {
+      "paragraph": 94,
+      "mix": 1.0
+    },
+    {
+      "paragraph": 95,
+      "mix": 1.0
+    },
+    {
+      "paragraph": 96,
+      "mix": 1.0
+    }
+  ],
+  "transition_end": 85,
+  "base": {
+    "topic": "OS",
+    "title": "Process scheduling",
+    "source_type": "wikipedia"
+  },
+  "foreign": {
+    "topic": "DB",
+    "title": "B-tree",
+    "source_type": "llm_generated"
+  },
+  "generation": {
+    "method": "llm_ramp",
+    "prompt_id": "gradual_v1",
+    "model": "Grok 4.7",
+    "seed": 2009
+  },
+  "validation": {
+    "human_checked": true
+  }
+}

@@ -1,0 +1,15 @@
+,untuned_same_15_documents,rank8_fold2
+n_documents,15.0,15.0
+n_drift,12.0,12.0
+n_clean,3.0,3.0
+localized,0.0,3.0
+wrong_location,12.0,8.0
+no_alarm,0.0,1.0
+clean_false_alarm,3.0,2.0
+clean_correct,0.0,1.0
+document_precision,0.8,0.8461538461538461
+document_recall,1.0,0.9166666666666666
+document_f1,0.8888888888888888,0.88
+drift_localization_rate,0.0,0.25
+clean_false_alarm_rate,1.0,0.6666666666666666
+overall_success_rate,0.0,0.26666666666666666

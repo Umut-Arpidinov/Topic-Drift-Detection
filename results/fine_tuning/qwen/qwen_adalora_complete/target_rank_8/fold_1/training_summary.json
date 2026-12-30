@@ -1,0 +1,21 @@
+{
+  "method": "AdaLoRA",
+  "fold": "fold_1",
+  "init_r": 12,
+  "target_r": 8,
+  "optimizer_updates": 183,
+  "training_seconds_excluding_checkpoints": 6749.57647931,
+  "peak_allocated_gpu_gib": 12.260255813598633,
+  "initial_trainable_parameters": 5751648,
+  "initial_trainable_percentage": 0.0701721108550811,
+  "initial_rank_budget": 864,
+  "target_rank_budget": 576,
+  "final_allocated_rank_budget": 576,
+  "epoch_losses_including_regularization": [
+    0.9285527486815925,
+    0.3476862913875048,
+    0.247618002863216
+  ],
+  "final_adapter": "/kaggle/working/qwen_adalora/target_rank_8/fold_1/checkpoint_epoch_3/adapter",
+  "test_evaluated": false
+}

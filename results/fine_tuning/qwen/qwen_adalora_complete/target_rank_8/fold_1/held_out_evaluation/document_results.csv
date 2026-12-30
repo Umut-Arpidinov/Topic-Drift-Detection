@@ -1,0 +1,16 @@
+doc_id,drift_type,length_class,gold,guess,outcome,flagged_chunks
+doc_0002,abrupt,short,5.0,5.0,localized,"[5, 6, 7, 8]"
+doc_0004,abrupt,medium,30.0,5.0,wrong_location,"[5, 7, 30, 31, 32, 33, 34, 35, 36, 37, 38]"
+doc_0005,abrupt,long,47.0,47.0,localized,"[47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61]"
+doc_0008,gradual,short,7.0,8.0,localized,"[8, 9]"
+doc_0010,gradual,medium,24.0,10.0,wrong_location,"[10, 16, 18, 19, 25, 26, 27]"
+doc_0011,gradual,long,48.0,47.0,localized,"[47, 51, 52, 53, 54, 55, 56]"
+doc_0014,entity,short,7.0,8.0,localized,[8]
+doc_0016,entity,medium,26.0,5.0,wrong_location,"[5, 7, 27, 28, 30, 31]"
+doc_0017,entity,long,48.0,47.0,localized,"[47, 49, 51, 53, 54, 55, 56, 57]"
+doc_0019,stance,short,7.0,6.0,localized,[6]
+doc_0020,stance,short,8.0,,no_alarm,[]
+doc_0023,stance,long,48.0,47.0,localized,"[47, 52, 53, 54, 55, 56, 57]"
+doc_0026,clean,short,,,clean_correct,[]
+doc_0027,clean,medium,,6.0,clean_false_alarm,"[6, 18]"
+doc_0030,clean,long,,27.0,clean_false_alarm,"[27, 39]"

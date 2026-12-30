@@ -1,0 +1,6 @@
+drift_type,n_documents,n_drift,n_clean,localized,wrong_location,no_alarm,clean_false_alarm,clean_correct,document_precision,document_recall,document_f1,drift_localization_rate,clean_false_alarm_rate,overall_success_rate
+abrupt,6,6,0,3,3,0,0,0,1.0,1.0,1.0,0.5,,0.5
+clean,6,0,6,0,0,0,3,3,0.0,,0.0,,0.5,0.5
+entity,6,6,0,3,3,0,0,0,1.0,1.0,1.0,0.5,,0.5
+gradual,6,6,0,3,3,0,0,0,1.0,1.0,1.0,0.5,,0.5
+stance,6,6,0,2,3,1,0,0,1.0,0.8333333333333334,0.9090909090909091,0.3333333333333333,,0.3333333333333333

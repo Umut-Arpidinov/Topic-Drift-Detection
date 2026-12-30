@@ -1,0 +1,11 @@
+drift_type,method,n_documents,n_drift,n_clean,localized,wrong_location,no_alarm,clean_false_alarm,clean_correct,document_precision,document_recall,document_f1,drift_localization_rate,clean_false_alarm_rate,overall_success_rate
+abrupt,untuned_phi_nf4,6,6,0,1,5,0,0,0,1.0,1.0,1.0,0.16666666666666666,,0.16666666666666666
+abrupt,rank4_held_out,6,6,0,3,3,0,0,0,1.0,1.0,1.0,0.5,,0.5
+clean,untuned_phi_nf4,6,0,6,0,0,0,6,0,0.0,,0.0,,1.0,0.0
+clean,rank4_held_out,6,0,6,0,0,0,2,4,0.0,,0.0,,0.3333333333333333,0.6666666666666666
+entity,untuned_phi_nf4,6,6,0,1,5,0,0,0,1.0,1.0,1.0,0.16666666666666666,,0.16666666666666666
+entity,rank4_held_out,6,6,0,1,3,2,0,0,1.0,0.6666666666666666,0.8,0.16666666666666666,,0.16666666666666666
+gradual,untuned_phi_nf4,6,6,0,1,5,0,0,0,1.0,1.0,1.0,0.16666666666666666,,0.16666666666666666
+gradual,rank4_held_out,6,6,0,2,3,1,0,0,1.0,0.8333333333333334,0.9090909090909091,0.3333333333333333,,0.3333333333333333
+stance,untuned_phi_nf4,6,6,0,0,6,0,0,0,1.0,1.0,1.0,0.0,,0.0
+stance,rank4_held_out,6,6,0,2,3,1,0,0,1.0,0.8333333333333334,0.9090909090909091,0.3333333333333333,,0.3333333333333333

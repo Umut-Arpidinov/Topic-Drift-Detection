@@ -1,0 +1,154 @@
+{
+  "doc_id": "doc_0012",
+  "length_class": "long",
+  "n_words": 8548,
+  "n_paragraphs": 175,
+  "n_chunks": 56,
+  "drift": true,
+  "drift_type": "gradual",
+  "distance": "far",
+  "onset": {
+    "paragraph": 146,
+    "word": 7169,
+    "chunk": 47,
+    "relative_position": 0.839
+  },
+  "schedule": [
+    {
+      "paragraph": 146,
+      "mix": 0.2
+    },
+    {
+      "paragraph": 147,
+      "mix": 0.3
+    },
+    {
+      "paragraph": 148,
+      "mix": 0.5
+    },
+    {
+      "paragraph": 149,
+      "mix": 0.7
+    },
+    {
+      "paragraph": 150,
+      "mix": 0.85
+    },
+    {
+      "paragraph": 151,
+      "mix": 0.95
+    },
+    {
+      "paragraph": 152,
+      "mix": 1.0
+    },
+    {
+      "paragraph": 153,
+      "mix": 1.0
+    },
+    {
+      "paragraph": 154,
+      "mix": 1.0
+    },
+    {
+      "paragraph": 155,
+      "mix": 1.0
+    },
+    {
+      "paragraph": 156,
+      "mix": 1.0
+    },
+    {
+      "paragraph": 157,
+      "mix": 1.0
+    },
+    {
+      "paragraph": 158,
+      "mix": 1.0
+    },
+    {
+      "paragraph": 159,
+      "mix": 1.0
+    },
+    {
+      "paragraph": 160,
+      "mix": 1.0
+    },
+    {
+      "paragraph": 161,
+      "mix": 1.0
+    },
+    {
+      "paragraph": 162,
+      "mix": 1.0
+    },
+    {
+      "paragraph": 163,
+      "mix": 1.0
+    },
+    {
+      "paragraph": 164,
+      "mix": 1.0
+    },
+    {
+      "paragraph": 165,
+      "mix": 1.0
+    },
+    {
+      "paragraph": 166,
+      "mix": 1.0
+    },
+    {
+      "paragraph": 167,
+      "mix": 1.0
+    },
+    {
+      "paragraph": 168,
+      "mix": 1.0
+    },
+    {
+      "paragraph": 169,
+      "mix": 1.0
+    },
+    {
+      "paragraph": 170,
+      "mix": 1.0
+    },
+    {
+      "paragraph": 171,
+      "mix": 1.0
+    },
+    {
+      "paragraph": 172,
+      "mix": 1.0
+    },
+    {
+      "paragraph": 173,
+      "mix": 1.0
+    },
+    {
+      "paragraph": 174,
+      "mix": 1.0
+    }
+  ],
+  "transition_end": 152,
+  "base": {
+    "topic": "SEC",
+    "title": "Computer security",
+    "source_type": "wikipedia"
+  },
+  "foreign": {
+    "topic": "DB",
+    "title": "PostgreSQL",
+    "source_type": "llm_generated"
+  },
+  "generation": {
+    "method": "llm_ramp",
+    "prompt_id": "gradual_v1",
+    "model": "Grok 4.7",
+    "seed": 2012
+  },
+  "validation": {
+    "human_checked": true
+  }
+}

@@ -1,0 +1,15 @@
+,untuned_phi_nf4,adalora_target8_held_out
+n_documents,30.0,30.0
+n_drift,24.0,24.0
+n_clean,6.0,6.0
+localized,3.0,10.0
+wrong_location,21.0,10.0
+no_alarm,0.0,4.0
+clean_false_alarm,6.0,5.0
+clean_correct,0.0,1.0
+document_precision,0.8,0.8
+document_recall,1.0,0.8333333333333334
+document_f1,0.8888888888888888,0.8163265306122449
+drift_localization_rate,0.125,0.4166666666666667
+clean_false_alarm_rate,1.0,0.8333333333333334
+overall_success_rate,0.1,0.36666666666666664

@@ -1,0 +1,33 @@
+{
+  "doc_id": "doc_0005",
+  "length_class": "long",
+  "n_words": 9423,
+  "n_paragraphs": 135,
+  "n_chunks": 62,
+  "drift": true,
+  "drift_type": "abrupt",
+  "distance": "far",
+  "onset": {
+    "paragraph": 113,
+    "word": 7073,
+    "chunk": 47,
+    "relative_position": 0.751
+  },
+  "base": {
+    "topic": "NET",
+    "title": "TCP",
+    "source_type": "wikipedia"
+  },
+  "foreign": {
+    "topic": "SEC",
+    "title": "Cryptography",
+    "source_type": "wikipedia"
+  },
+  "generation": {
+    "method": "paragraph_splice",
+    "seed": 1005
+  },
+  "validation": {
+    "human_checked": true
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "doc_id": "doc_0027",
+  "length_class": "medium",
+  "n_words": 4992,
+  "n_paragraphs": 48,
+  "n_chunks": 33,
+  "drift": false,
+  "drift_type": "clean",
+  "onset": null,
+  "base": {
+    "topic": "SEC",
+    "title": "Cryptography",
+    "source_type": "wikipedia"
+  },
+  "generation": {
+    "method": "paragraph_cut",
+    "seed": 5027
+  },
+  "validation": {
+    "human_checked": false
+  }
+}

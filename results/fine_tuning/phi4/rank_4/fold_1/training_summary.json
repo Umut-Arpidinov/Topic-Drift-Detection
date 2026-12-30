@@ -1,0 +1,17 @@
+{
+  "model": "microsoft/Phi-4-mini-instruct",
+  "fold": "fold_1",
+  "rank": 4,
+  "adapter_type": "separate_Q_V_only",
+  "optimizer_updates": 183,
+  "training_seconds_excluding_checkpoints": 3911.3094790880004,
+  "peak_allocated_gpu_gib": 8.339821815490723,
+  "trainable_parameters": 1310720,
+  "epoch_losses": [
+    0.11243723526269064,
+    0.03477209990174096,
+    0.02605583440802074
+  ],
+  "final_adapter": "/kaggle/working/phi_lora_qv/rank_4/fold_1/checkpoint_epoch_3/adapter",
+  "test_evaluated": false
+}

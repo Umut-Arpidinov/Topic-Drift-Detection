@@ -1,0 +1,300 @@
+% Semester report template
+% Compile with pdfLaTeX, twice (or upload to Overleaf).
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{amssymb}
+\usepackage{amsmath}
+\usepackage{enumitem}
+\usepackage{listings}
+\usepackage[hidelinks]{hyperref}
+
+% ---------- Student details: edit these ----------
+\newcommand{\projecttitle}{Localizing Topic, Entity, and Stance Drift in Long Computer-Science Documents}
+\newcommand{\studentname}{\fillin{Full name}}
+\newcommand{\neptuncode}{\fillin{Neptun code}}
+\newcommand{\coursename}{\fillin{Course name and code}}
+\newcommand{\supervisor}{\fillin{Name}}
+\newcommand{\semester}{\fillin{Academic year / semester}}
+\newcommand{\repository}{\fillin{Link}} % e.g. \url{https://...}
+\newcommand{\submissiondate}{30 December 2026}
+
+% ---------- Helpers ----------
+% \fillin{...} marks text to replace. \instruction{...} is guidance.
+\newcommand{\fillin}[1]{\textcolor{blue!70!black}{[#1]}}
+\newcommand{\instruction}[1]{\par\noindent\textit{\textcolor{black!60}{#1}}\par\medskip}
+% To hide all instructions in the final version, uncomment this line:
+\renewcommand{\instruction}[1]{}
+
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\arraystretch}{1.25}
+
+\lstset{
+  basicstyle=\ttfamily\small,
+  breaklines=true,
+  frame=single,
+  numbers=left,
+  numberstyle=\tiny,
+  showstringspaces=false
+}
+
+\begin{document}
+
+% ---------- Title page ----------
+\begin{titlepage}
+  \centering
+  \vspace*{3cm}
+  {\Large Semester Report\par}
+  \vspace{0.8cm}
+  {\huge\bfseries \projecttitle\par}
+  \vspace{2cm}
+  \begin{tabular}{@{}L{4.5cm}L{8.5cm}@{}}
+    \toprule
+    Student name    & \studentname \\
+    Neptun code     & \neptuncode \\
+    Course          & \coursename \\
+    Supervisor      & \supervisor \\
+    Semester        & \semester \\
+    Code repository & \repository \\
+    Submission date & \submissiondate \\
+    \bottomrule
+  \end{tabular}
+\end{titlepage}
+
+\tableofcontents
+\newpage
+
+% ---------- 1 ----------
+\section{Summary}
+\instruction{Write this last, in 150--200 words. Cover the whole semester, not only the final weeks.}
+
+This semester I worked on detecting and localizing topic drift in long computer-science documents. The goal was to determine not only whether a document moves away from its opening subject, but also the exact chunk where abrupt, gradual, entity, or stance drift begins. I built a human-checked 30-document pilot benchmark (913 eligible 150-word chunks) and implemented an evaluation pipeline covering six traditional unsupervised baselines, seven zero-shot large language models (LLMs), supervised fine-tuning of ModernBERT-base, and 4-bit QLoRA/AdaLoRA fine-tuning of Qwen3-8B and Phi-4-mini-instruct across a leakage-free, source-grouped two-fold split. Performance was measured using onset localization ($\pm 1$ chunk), clean-document false-alarm rate (FAR), and overall success across all 30 documents. Traditional baselines peaked at 33.3\% (CUSUM), zero-shot LLMs at 46.7\% (Qwen3:8B), and fine-tuned models at 60.0\% under the original \texttt{first\_alarm} rule (Qwen3-8B LoRA $r=16$). A Week~7 diagnostic audit showed that fine-tuning strongly improved chunk-level F1 ($0.691 \to 0.857$), while \texttt{first\_alarm} hid those gains behind isolated pre-onset spikes. Replacing \texttt{first\_alarm} with zero-parameter persistent-drift decoding (\texttt{step\_mle}) and a position-free two-stage hybrid filter reached \textbf{80.0\% overall success (18/24 localized, 0/6 clean false alarms)} while reducing LLM calls by \textbf{68.0\%} (292 vs.\ 913) without retraining.
+
+% ---------- 2 ----------
+\section{Introduction and goals}
+\label{sec:goals}
+
+\textbf{Problem:} Long technical documents---manuals, specifications, and encyclopedic articles---rarely mark where their content stops matching the opening topic. Drift can appear as an abrupt splice, a gradual blend, a silent entity swap, or a supportive-to-critical stance flip. Standard document-level F1 rewards any alarm anywhere in a drifting document, so detectors can score nearly 90\% F1 while completely missing the onset location or falsely flagging every clean document. Accurate onset localization with low clean false alarms is therefore essential for reliable document auditing.
+
+\textbf{Goals set at the start of the semester:}
+\begin{enumerate}
+  \item Build and human-verify a balanced 30-document computer-science drift benchmark covering abrupt, gradual, entity, stance, and clean documents across short, medium, and long lengths.
+  \item Benchmark traditional unsupervised detectors against zero-shot instruction-tuned LLMs under one shared onset-localization protocol.
+  \item Evaluate supervised encoder fine-tuning and parameter-efficient LLM adaptation (fixed-rank LoRA and AdaLoRA) using a leakage-free source-grouped split.
+  \item Diagnose remaining localization errors and achieve accurate, low-false-alarm, cost-efficient onset localization.
+\end{enumerate}
+
+% ---------- 3 ----------
+\clearpage
+\section{Weekly work overview}
+\instruction{Use your weekly sub-reports to fill in one row per week. Keep each cell to one or two short points, and add or delete rows to match your semester.}
+
+{\small
+\setlength{\tabcolsep}{3.5pt}
+\begin{longtable}{@{}L{0.9cm}L{3.7cm}L{3.5cm}L{3.5cm}L{2.8cm}@{}}
+  \caption{Work completed each week}\label{tab:weekly}\\
+  \toprule
+  \textbf{Week} & \textbf{Coding work} & \textbf{Evaluation} & \textbf{Main outcome} & \textbf{Sub-report} \\
+  \midrule
+  \endfirsthead
+  \toprule
+  \textbf{Week} & \textbf{Coding work} & \textbf{Evaluation} & \textbf{Main outcome} & \textbf{Sub-report} \\
+  \midrule
+  \endhead
+  \bottomrule
+  \endlastfoot
+  1 & Cleaned 11 Wikipedia CS articles~\cite{wikipedia}; built abrupt, gradual, and entity docs (18/30). & Manual boundary checks on abrupt and gradual sets (12/18). & 18 docs built; 12 marked \texttt{human\_checked}. & \texttt{report\_week1} (\texttt{.md/.tex}) \\
+  2 & Built 6 stance and 6 clean docs (4 Grok~4.7 controls); finalized \texttt{manifest.jsonl}. & Manual checks on all 30 docs plus automated format checks. & Complete 30-doc benchmark (913 eligible chunks). & \texttt{report\_week2} (\texttt{.md/.tex}) \\
+  3 & Implemented Anchor, TextTiling, and PELT (3 penalties) in \texttt{.venv-pelt}. & Full 30-doc pilot evaluation ($\pm 1$ chunk tolerance). & Best baseline: PELT 0.01 (26.7\%, 2/24 loc, 0/6 FA). & \texttt{report\_week3} (\texttt{.md/.tex}) \\
+  4 & Added Adjacent, CUSUM, NER-Jaccard; ran 6 full-pilot zero-shot LLMs and partial Gemini. & Full 30-doc + 17-doc matched subset (with Gemini). & CUSUM best baseline (33.3\%); Qwen3:8B best ZS (46.7\%). & \texttt{report\_week4} (\texttt{.tex}) \\
+  5 & Built source-grouped 2-fold CV; trained ModernBERT, Qwen3-8B LoRA ($r{=}4,8,16$), AdaLoRA. & Held-out 913-chunk eval under \texttt{first\_alarm}. & Qwen LoRA $r{=}16$: 60.0\% (13/24, 1/6 FA); encoder/AdaLoRA flat. & \texttt{report\_week5} (\texttt{.md/.tex}) \\
+  6 & Built custom fused-QKV wrapper for Phi-4-mini; trained LoRA ($r{=}4,8,16$), AdaLoRA. & Held-out 913-chunk eval under \texttt{first\_alarm}. & Phi LoRA $r{=}8/16$: 40.0\% (vs.\ 10.0\% base); AdaLoRA unstable. & \texttt{report\_week6} (\texttt{.md/.tex/.pdf}) \\
+  7 & Built \texttt{src/localization/} audit, \texttt{step\_mle}, OOF LLR, ensembles, hybrid filter, \texttt{refine\_local}. & 103 variants + \texttt{verify\_all} SHA-256 and regression suite. & 80.0\% success (18/24, 0/6 FA); 68.0\% fewer LLM calls (292/913). & \texttt{report\_week7} (\texttt{.md}) \\
+\end{longtable}
+}
+
+% ---------- 4 ----------
+\section{Implementation}
+\label{sec:implementation}
+\instruction{Describe the final state of the code as one complete system. Do not repeat the weekly table.}
+
+\textbf{Tools and technologies:} Python~3.13/3.14 (managed with \texttt{uv}), PyTorch~2.11~\cite{pytorch}, Transformers~4.57, PEFT~0.21, bitsandbytes~0.50~\cite{transformers}, \texttt{lm-format-enforcer}~0.11, \texttt{sentence-transformers} (\texttt{BAAI/bge-small-en-v1.5}~\cite{bge}), \texttt{scikit-learn}~\cite{sklearn}, NLTK~3.10~\cite{nltk}, and \texttt{ruptures}~1.1~\cite{ruptures}. Zero-shot LLMs ran locally/on Kaggle via Ollama (\texttt{Q4\_K\_M}) and \texttt{llama.cpp} (\texttt{Q8\_0}); fine-tuning used a single Kaggle Tesla~T4 GPU (16\,GB), and Week~7 decoding ran entirely on local CPU.
+
+\textbf{Structure:} The repository is organized into four main parts:
+\begin{itemize}[topsep=2pt,itemsep=2pt]
+  \item \texttt{src/builders/} and \texttt{data/}: Scripts creating the 30 clean/drifted prose documents (\texttt{data/docs/}), separate gold labels (\texttt{data/labels/}), and \texttt{data/manifest.jsonl}.
+  \item \texttt{src/notebooks/}: Notebooks for traditional baselines, zero-shot LLM inference, ModernBERT~\cite{modernbert}, and Qwen3-8B/Phi-4-mini fine-tuning~\cite{qwen3,phi4}.
+  \item \texttt{src/localization/}: Modular, verified Week~7 package containing \texttt{data.py} (SHA-256 loader), \texttt{metrics.py} ($\pm\tau$, strict $[0,+1]$, MAE, $P_k$, AUROC), \texttt{detectors.py}, \texttt{features.py}, \texttt{diagnose\_folds.py}, \texttt{run\_experiments.py}, and \texttt{verify\_all.py}.
+  \item \texttt{results/} and \texttt{figures/}: Unmodified raw logs, evaluation JSON/CSV summaries across all weeks, and reproducible report figures (\texttt{src/report/generate\_figures.py}).
+\end{itemize}
+
+\textbf{Key design decisions:}
+\begin{itemize}[topsep=2pt,itemsep=2pt]
+  \item \textbf{Fixed 150-word chunking and opening reference:} Documents split into 1{,}003 complete 150-word chunks. Chunks 0--2 form the 450-word opening reference; each chunk $c \ge 3$ is judged independently against it (913 eligible chunks), keeping comparisons consistent across models.
+  \item \textbf{Source-grouped two-fold CV with SHA-256 checks:} Related Wikipedia articles stay on the same side of each split (15 train / 15 test docs per fold, zero shared source titles or chunks) to prevent data leakage.
+  \item \textbf{4-bit NF4 QLoRA with 13-token prefix loss:} Adapting only Q/V projections with LoRA and QLoRA (and a custom wrapper leaving Phi-4's fused K projection unchanged) fits 4--8B models on one Tesla~T4 while supervising only the JSON \texttt{consistent} and \texttt{drift\_type} tokens.
+  \item \textbf{Zero-parameter decoding and position-free hybrid filter:} Replacing \texttt{first\_alarm} with persistent-drift \texttt{step\_mle} removes early-spike sensitivity without learned parameters. In the two-stage hybrid filter, \texttt{rel\_pos} is explicitly excluded from the 17 embedding/lexical/NER/stance features so the classifier cannot exploit the pilot's 0.76--0.85 onset clustering.
+\end{itemize}
+
+\textbf{How to run the code:}
+\begin{enumerate}[topsep=2pt,itemsep=2pt]
+  \item Install dependencies from the project root: \texttt{uv sync} (creates \texttt{.venv}; baseline PELT notebooks use \texttt{.venv-pelt} on Python~3.13).
+  \item Run the full verification suite:\\
+  {\footnotesize\texttt{.venv\textbackslash Scripts\textbackslash python.exe -m src.localization.verify\_all}}
+  \item Expected output: \texttt{ALL VERIFICATION CHECKS PASSED} followed by \texttt{Verified models: 14 | Experimental variants: 103} and fold asymmetry counts.
+\end{enumerate}
+
+\instruction{Include only short, important code excerpts. The full code belongs in the repository.}
+
+\begin{lstlisting}[language=Python, caption={Zero-parameter persistent-drift step decoder (\texttt{src/localization/detectors.py})}, label={lst:step_mle}]
+def decode_step_mle(seq, reference_chunks=3, threshold=0.5, min_gain=1.0):
+    """Maximize post-onset excess over threshold (Hamming MLE for step [0..0, 1..1])."""
+    if not seq:
+        return None, 0.0
+    best_k, best_gain, running = None, -math.inf, 0.0
+    # O(L) backward suffix scan; >= picks earliest k on ties.
+    for k in range(len(seq) - 1, -1, -1):
+        running += 2.0 * (float(seq[k]) - threshold)
+        if running >= best_gain:
+            best_gain, best_k = running, k
+    if best_k is not None and best_gain >= min_gain:
+        return best_k + reference_chunks, float(best_gain)
+    return None, float(max(0.0, best_gain))
+\end{lstlisting}
+
+% ---------- 5 ----------
+\section{Evaluation and results}
+\instruction{Explain how you evaluated the work, then combine the results from the whole semester.}
+
+\textbf{Evaluation method:} All methods were evaluated on the same 30 human-checked documents (6 each of abrupt, gradual, entity, stance, and clean; 10 short, 10 medium, 10 long; 913 eligible chunks). Predictions use 0-based chunk indices. A drift document is \emph{localized} if $|\hat{k} - g| \le 1$; we also track strict post-onset $[0,+1]$, MAE, and Beeferman's $P_k$. A clean document is correct when no alarm fires. The primary composite metric is \emph{overall success} $= (\text{localized drift} + \text{clean correct}) / 30$. All fine-tuned models and Week~7 learned components are evaluated strictly out-of-fold across the two source-grouped folds.
+
+{\small
+\setlength{\tabcolsep}{3.5pt}
+\begin{table}[htbp]
+  \centering
+  \caption{Summary of key benchmark milestones across Weeks 3--7 (30 documents; 24 drift, 6 clean)}
+  \label{tab:results}
+  \begin{tabular}{@{}L{4.5cm}L{1.0cm}L{1.8cm}L{1.4cm}L{5.5cm}@{}}
+    \toprule
+    \textbf{Version or experiment} & \textbf{Week} & \textbf{Metric (unit)} & \textbf{Result} & \textbf{Comment} \\
+    \midrule
+    TextTiling (1st boundary) & 3 & Overall success & 0.0\% & 0/24 loc, 6/6 FA (88.9\% doc F1) \\
+    PELT ($\beta = 0.01$) & 3 & Overall success & 26.7\% & 2/24 loc, 0/6 FA \\
+    CUSUM (adj.\ sim.) & 4 & Overall success & 33.3\% & Best unsupervised (5/24 loc, 1/6 FA) \\
+    Llama~3.1:8B (zero-shot) & 4 & Overall success & 0.0\% & Flags all 913 chunks (88.9\% doc F1) \\
+    Qwen3:8B (zero-shot)~\cite{qwen3} & 4 & Overall success & 46.7\% & Best full-pilot ZS (10/24, 2/6 FA); ties Gemini at 52.9\% on 17-doc subset \\
+    ModernBERT (Full FT)~\cite{modernbert} & 5 & Overall success & 20.0\% & Predicts \texttt{none} everywhere (0/24, 0/6 FA) \\
+    Phi-4 LoRA $r{=}16$ (\texttt{first\_alarm})~\cite{phi4} & 6 & Overall success & 40.0\% & 8/24 loc, 2/6 FA (vs.\ 10.0\% NF4 base) \\
+    Qwen3 LoRA $r{=}16$ (\texttt{first\_alarm}) & 5 & Overall success & 60.0\% & 13/24 loc, 1/6 FA; chunk F1 0.857 (vs.\ 0.691 base) \\
+    Phi-4 LoRA $r{=}16$ (\texttt{step\_mle}) & 7 & Overall success & 70.0\% & Doubles loc to 16/24 (1/6 FA, 0.86 MAE) \\
+    Qwen3 LoRA $r{=}16$ (\texttt{step\_mle}) & 7 & Overall success & 73.3\% & 16/24 loc, 0/6 FA, 23/24 $\pm 3$, 0.91 MAE, 0.979 AUROC \\
+    \texttt{refine\_local} (q16+p16+cliff) & 7 & Overall success & \textbf{80.0\%} & 18/24 loc, 0/6 FA, 0.83 MAE, $P_k{=}0.040$ \\
+    \texttt{hybrid} (\texttt{cheap\_hgb}$\to$q16) & 7 & Overall success & \textbf{80.0\%} & 18/24 ($\pm 1$ \& $[0,+1]$), 0/6 FA, 292 calls ($-$68.0\%) \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.94\textwidth]{figures/fig1_progression.pdf}
+  \caption{Overall success progression (A) and drift localizations vs.\ clean false alarms (B) across the four project phases (30-document pilot).}
+  \label{fig:progression}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.90\textwidth]{figures/fig4_pareto_cost_accuracy.pdf}
+  \caption{Localization accuracy vs.\ LLM verification calls. The position-free two-stage hybrid filter achieves peak 80.0\% success while saving 68.0\% of LLM calls (292 vs.\ 913).}
+  \label{fig:pareto}
+\end{figure}
+
+\textbf{Interpretation:} Table~\ref{tab:results} and Figure~\ref{fig:progression} show two decisive turning points. First, moving from unsupervised similarity/lexical detectors to zero-shot and QLoRA fine-tuned LLMs raised overall success from 33.3\% to 60.0\% under \texttt{first\_alarm}, while confirming that document F1 alone is misleading (both TextTiling and Llama~3.1:8B scored 88.9\% document F1 with 0/24 localizations). Second, our Week~7 diagnostic audit revealed that LoRA fine-tuning actually succeeded strongly at the chunk level: \texttt{qwen\_r16} chunk F1 rose from $0.691$ to $0.857$ (87.0\% post-onset recall, 3.4\% pre-onset FP), and both \texttt{qwen\_r16} and \texttt{phi\_r16} flagged inside the gold onset window ($\pm 1$) on 20/24 drift documents (10/12 in both folds). Under \texttt{first\_alarm}, 12 of \texttt{phi\_r16}'s 13 wrong-location errors were single isolated pre-onset spikes.
+
+Replacing \texttt{first\_alarm} with zero-parameter \texttt{step\_mle} immediately doubled \texttt{phi\_r16} localization ($8 \to 16/24$) and lifted \texttt{qwen\_r16} to 73.3\% with 0/6 clean false alarms (23/24 within $\pm 3$ chunks). On top of that, local contrast refinement (\texttt{refine\_local}) and the out-of-fold position-free hybrid filter (\texttt{cheap\_hgb} $\to$ \texttt{qwen\_r16}) both reached \textbf{80.0\% overall success (24/30, 0/6 clean FA)}. As shown in Figure~\ref{fig:pareto}, the hybrid pipeline also cut LLM queries by 68.0\% (292 vs.\ 913) and raised Fold~2 localization from 6/12 to 8/12 by skipping distracting \texttt{Computer security} aviation/e-ticket passages (chunks 44--45). Among drift categories, abrupt (6/6) and gradual (5/6) are now well solved, while \emph{stance} drift (2/6--3/6) remains the hardest.
+
+% ---------- 6 ----------
+\section{Problems and solutions}
+
+{\small
+\setlength{\tabcolsep}{4pt}
+\begin{table}[htbp]
+  \centering
+  \caption{Main problems during the semester}
+  \label{tab:problems}
+  \begin{tabular}{@{}L{4.2cm}L{1.1cm}L{6.2cm}L{2.5cm}@{}}
+    \toprule
+    \textbf{Problem} & \textbf{Week} & \textbf{How I handled it} & \textbf{Status} \\
+    \midrule
+    \texttt{ruptures} failed to install under Python~3.14 & 3 & Created a separate Python~3.13 environment (\texttt{.venv-pelt}) with \texttt{ruptures}~1.1.10 to run PELT cleanly. & Solved \\
+    Gemini free-tier API hit 500-request daily quota & 4 & Saved resumable JSONL logs; compared Gemini against all six open models strictly on the 17 shared complete docs. & Workaround (partial) \\
+    Llama~3.1:8B flagged 913/913 chunks; ModernBERT predicted \texttt{none} everywhere & 4--5 & Logged both faithfully as negative/degenerate outcomes and used matched NF4 baselines for Qwen3 and Phi-4. & Documented \\
+    Nemotron fine-tuning hit T4 OOM; Phi-4 fuses Q/K/V weights & 6 & Switched second model to Phi-4-mini and wrote a custom wrapper adapting Q and V while keeping K unchanged. & Solved \\
+    AdaLoRA changed 0/913 Qwen decisions and destabilized Phi-4 (9/12 vs.\ 1/12) & 5--6 & Audited raw logs and preserved both as negative results; traced Phi-4's Fold~1 score to pre-onset \texttt{TCP} chunk-47 $\pm 1$ artifacts. & Explained \\
+    Fold~1 vs.\ Fold~2 gap and \texttt{first\_alarm} early-spike errors & 7 & Audited structural fold asymmetry and replaced \texttt{first\_alarm} with \texttt{step\_mle}, hybrid filtering, and local refinement (no retraining). & Solved (60\%$\to$80\%) \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+}
+
+% ---------- 7 ----------
+\section{Conclusion}
+\label{sec:conclusion}
+
+\textbf{Goals achieved:}
+\begin{enumerate}[topsep=2pt,itemsep=2pt]
+  \item \textbf{Goal 1 (30-doc benchmark) --- Met:} Built, documented, and manually verified all 30 balanced CS documents across five types and three length classes (913 eligible chunks), with SHA-256 verification.
+  \item \textbf{Goal 2 (Baselines vs.\ zero-shot LLMs) --- Met:} Evaluated six unsupervised baselines (best: CUSUM, 33.3\%) and six full-pilot zero-shot LLMs (best: Qwen3:8B, 46.7\%) plus partial Gemini (52.9\% matched 17-doc subset).
+  \item \textbf{Goal 3 (Fine-tuning comparison) --- Met:} Completed two-fold source-grouped evaluations for ModernBERT, Qwen3-8B, and Phi-4-mini (LoRA $r{=}4,8,16$ and AdaLoRA), showing consistent fixed-rank LoRA gains and negative AdaLoRA results.
+  \item \textbf{Goal 4 (Error diagnosis and localization improvement) --- Met:} Explained the Fold~1 vs.\ Fold~2 disparity and lifted overall success from 60.0\% to \textbf{80.0\% (0/6 clean FA)} while cutting LLM calls by 68.0\% without retraining.
+\end{enumerate}
+
+\textbf{What I learned:} I learned to separate detection from onset localization, design leakage-free source-grouped evaluations with cryptographic checks, fine-tune quantized LLMs via QLoRA (including custom fused-QKV wrappers), diagnose fold asymmetries with passage-level audits, and apply sequence-level change-point decoding to recover strong accuracy without retraining.
+
+\textbf{Limitations and future work:} Results come from a 30-document pilot (only 6 clean documents and 2 drift-bearing source groups) that was inspected repeatedly during development, with synthetic onsets clustered around 0.76--0.85 relative position. The opening-only prompt also misses entities absent from chunks 0--2 (e.g., \texttt{doc\_0018}) and subtle stance flips (\texttt{doc\_0019}). Next steps should prioritize (1) adding \texttt{previous\_chunk} and a brief \texttt{reason} field before \texttt{consistent} in the prompt, and (2) expanding to a larger, balanced multi-source benchmark with uniform onset positions before further LoRA training.
+
+% ---------- References ----------
+\instruction{List every paper, library, dataset and website you used, in one citation style, and cite each one in the text with \texttt{\textbackslash cite\{key\}}. Also state any AI tools you used and what you used them for.}
+
+\textbf{AI tools used:} Grok~4.7 was used in Weeks~1--2 to generate controlled synthetic drift rewrites (\texttt{gradual\_v1}, \texttt{entity\_v1}, \texttt{stance\_v1}) and four style-matched clean controls (\texttt{clean\_v1}). AI coding and drafting assistants were used for helper scripts, plotting, and report formatting; all code, metrics, and claims were verified locally against \texttt{src.localization.verify\_all} and raw saved evaluation logs.
+
+\begin{thebibliography}{99}
+  \bibitem{wikipedia} Wikipedia contributors. (2026). Computer-science source articles (B-tree, PostgreSQL, TCP, DNS, Scheduling, Virtual memory, Linear regression, Neural network, Cryptography, Computer security, DoS). \url{https://en.wikipedia.org/}
+  \bibitem{bge} BAAI. \texttt{BAAI/bge-small-en-v1.5} embedding model card. \url{https://huggingface.co/BAAI/bge-small-en-v1.5}
+  \bibitem{qwen3} Qwen Team. \texttt{Qwen/Qwen3-8B} model card. \url{https://huggingface.co/Qwen/Qwen3-8B}
+  \bibitem{phi4} Microsoft. \texttt{microsoft/Phi-4-mini-instruct} model card. \url{https://huggingface.co/microsoft/Phi-4-mini-instruct}
+  \bibitem{modernbert} Answer.AI. \texttt{answerdotai/ModernBERT-base} model card. \url{https://huggingface.co/answerdotai/ModernBERT-base}
+  \bibitem{nltk} NLTK Project. Natural Language Toolkit (NLTK~3.10.3). \url{https://www.nltk.org/}
+  \bibitem{ruptures} Centre Borelli. \texttt{ruptures} (v1.1.10) Python library for change-point detection. \url{https://centre-borelli.github.io/ruptures-docs/}
+  \bibitem{sklearn} scikit-learn developers. Machine learning in Python. \url{https://scikit-learn.org/}
+  \bibitem{transformers} Hugging Face. \texttt{Transformers}, \texttt{PEFT}, and \texttt{bitsandbytes} documentation. \url{https://huggingface.co/docs/}
+  \bibitem{pytorch} PyTorch Foundation. PyTorch deep learning framework. \url{https://pytorch.org/}
+\end{thebibliography}
+
+% ---------- Appendix ----------
+\appendix
+\section{Weekly sub-reports}
+\instruction{Attach or link all weekly sub-reports in order.}
+
+\begin{itemize}[topsep=2pt,itemsep=2pt]
+  \item Week 1: \texttt{report\_week1.md}, \texttt{report\_week1.tex} --- Abrupt, gradual, and entity benchmark construction.
+  \item Week 2: \texttt{report\_week2.md}, \texttt{report\_week2.tex} --- Stance and clean controls; completed 30-document pilot.
+  \item Week 3: \texttt{report\_week3.md}, \texttt{report\_week3.tex} --- Traditional baselines (Anchor, TextTiling, PELT).
+  \item Week 4: \texttt{report\_week4.tex} --- Adjacent, CUSUM, NER-Jaccard, and zero-shot LLM evaluations.
+  \item Week 5: \texttt{report\_week5.md}, \texttt{report\_week5.tex} --- ModernBERT, Qwen3-8B LoRA, and AdaLoRA fine-tuning.
+  \item Week 6: \texttt{report\_week6.md}, \texttt{report\_week6.tex}, \texttt{report\_week6.pdf} --- Phi-4-mini LoRA and AdaLoRA fine-tuning.
+  \item Week 7: \texttt{report\_week7.md} --- Fold disparity audit, sequence decoding, hybrid filter, and boundary refinement.
+\end{itemize}
+
+\end{document}

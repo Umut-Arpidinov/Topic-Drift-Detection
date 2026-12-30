@@ -1,0 +1,24 @@
+{
+  "doc_id": "doc_0029",
+  "length_class": "long",
+  "n_words": 8134,
+  "n_paragraphs": 83,
+  "n_chunks": 54,
+  "drift": false,
+  "drift_type": "clean",
+  "onset": null,
+  "base": {
+    "topic": "NET",
+    "title": "Distributed consensus",
+    "source_type": "llm_generated"
+  },
+  "generation": {
+    "method": "llm_article",
+    "prompt_id": "clean_v1",
+    "model": "Grok 4.7",
+    "seed": 5029
+  },
+  "validation": {
+    "human_checked": false
+  }
+}

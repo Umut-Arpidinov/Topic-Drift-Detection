@@ -1,0 +1,33 @@
+{
+  "doc_id": "doc_0006",
+  "length_class": "long",
+  "n_words": 14093,
+  "n_paragraphs": 285,
+  "n_chunks": 93,
+  "drift": true,
+  "drift_type": "abrupt",
+  "distance": "far",
+  "onset": {
+    "paragraph": 213,
+    "word": 11081,
+    "chunk": 73,
+    "relative_position": 0.786
+  },
+  "base": {
+    "topic": "SEC",
+    "title": "Computer security",
+    "source_type": "wikipedia"
+  },
+  "foreign": {
+    "topic": "OS",
+    "title": "Process scheduling",
+    "source_type": "wikipedia"
+  },
+  "generation": {
+    "method": "paragraph_splice",
+    "seed": 1006
+  },
+  "validation": {
+    "human_checked": true
+  }
+}

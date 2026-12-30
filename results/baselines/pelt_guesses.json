@@ -1,0 +1,402 @@
+{
+  "method": "pelt",
+  "embedding_model": "BAAI/bge-small-en-v1.5",
+  "chunk_size": 150,
+  "input_policy": "complete 150-word chunks; incomplete final chunk discarded",
+  "signal": "cosine similarity between consecutive chunk embeddings",
+  "settings": {
+    "model": "l2",
+    "min_size": 2,
+    "jump": 1
+  },
+  "selection_policy": "first internal breakpoint; final endpoint excluded",
+  "chunk_mapping": "internal signal breakpoint + 1",
+  "tolerance_chunks": 1,
+  "provenance": "First guesses recovered from saved notebook output; evaluation recomputed with the notebook evaluator and current manifest. Detector was not rerun.",
+  "unavailable_artifacts": [
+    "full similarity signals",
+    "all internal breakpoints",
+    "original execution timestamp",
+    "verified original runtime versions"
+  ],
+  "saved_at_utc": "2026-10-20T12:31:53.187576+00:00",
+  "seed": null,
+  "prompt_id": null,
+  "configurations": [
+    {
+      "penalty": 0.01,
+      "documents": [
+        {
+          "doc_id": "doc_0001",
+          "guess": 7
+        },
+        {
+          "doc_id": "doc_0002",
+          "guess": 6
+        },
+        {
+          "doc_id": "doc_0003",
+          "guess": 19
+        },
+        {
+          "doc_id": "doc_0004",
+          "guess": 15
+        },
+        {
+          "doc_id": "doc_0005",
+          "guess": 20
+        },
+        {
+          "doc_id": "doc_0006",
+          "guess": 40
+        },
+        {
+          "doc_id": "doc_0007",
+          "guess": null
+        },
+        {
+          "doc_id": "doc_0008",
+          "guess": null
+        },
+        {
+          "doc_id": "doc_0009",
+          "guess": null
+        },
+        {
+          "doc_id": "doc_0010",
+          "guess": null
+        },
+        {
+          "doc_id": "doc_0011",
+          "guess": 20
+        },
+        {
+          "doc_id": "doc_0012",
+          "guess": 40
+        },
+        {
+          "doc_id": "doc_0013",
+          "guess": null
+        },
+        {
+          "doc_id": "doc_0014",
+          "guess": null
+        },
+        {
+          "doc_id": "doc_0015",
+          "guess": 9
+        },
+        {
+          "doc_id": "doc_0016",
+          "guess": 15
+        },
+        {
+          "doc_id": "doc_0017",
+          "guess": 20
+        },
+        {
+          "doc_id": "doc_0018",
+          "guess": 40
+        },
+        {
+          "doc_id": "doc_0019",
+          "guess": null
+        },
+        {
+          "doc_id": "doc_0020",
+          "guess": null
+        },
+        {
+          "doc_id": "doc_0021",
+          "guess": null
+        },
+        {
+          "doc_id": "doc_0022",
+          "guess": 4
+        },
+        {
+          "doc_id": "doc_0023",
+          "guess": 20
+        },
+        {
+          "doc_id": "doc_0024",
+          "guess": 40
+        },
+        {
+          "doc_id": "doc_0025",
+          "guess": null
+        },
+        {
+          "doc_id": "doc_0026",
+          "guess": null
+        },
+        {
+          "doc_id": "doc_0027",
+          "guess": null
+        },
+        {
+          "doc_id": "doc_0028",
+          "guess": null
+        },
+        {
+          "doc_id": "doc_0029",
+          "guess": null
+        },
+        {
+          "doc_id": "doc_0030",
+          "guess": null
+        }
+      ]
+    },
+    {
+      "penalty": 0.1,
+      "documents": [
+        {
+          "doc_id": "doc_0001",
+          "guess": null
+        },
+        {
+          "doc_id": "doc_0002",
+          "guess": null
+        },
+        {
+          "doc_id": "doc_0003",
+          "guess": null
+        },
+        {
+          "doc_id": "doc_0004",
+          "guess": null
+        },
+        {
+          "doc_id": "doc_0005",
+          "guess": null
+        },
+        {
+          "doc_id": "doc_0006",
+          "guess": null
+        },
+        {
+          "doc_id": "doc_0007",
+          "guess": null
+        },
+        {
+          "doc_id": "doc_0008",
+          "guess": null
+        },
+        {
+          "doc_id": "doc_0009",
+          "guess": null
+        },
+        {
+          "doc_id": "doc_0010",
+          "guess": null
+        },
+        {
+          "doc_id": "doc_0011",
+          "guess": null
+        },
+        {
+          "doc_id": "doc_0012",
+          "guess": null
+        },
+        {
+          "doc_id": "doc_0013",
+          "guess": null
+        },
+        {
+          "doc_id": "doc_0014",
+          "guess": null
+        },
+        {
+          "doc_id": "doc_0015",
+          "guess": null
+        },
+        {
+          "doc_id": "doc_0016",
+          "guess": null
+        },
+        {
+          "doc_id": "doc_0017",
+          "guess": null
+        },
+        {
+          "doc_id": "doc_0018",
+          "guess": null
+        },
+        {
+          "doc_id": "doc_0019",
+          "guess": null
+        },
+        {
+          "doc_id": "doc_0020",
+          "guess": null
+        },
+        {
+          "doc_id": "doc_0021",
+          "guess": null
+        },
+        {
+          "doc_id": "doc_0022",
+          "guess": null
+        },
+        {
+          "doc_id": "doc_0023",
+          "guess": null
+        },
+        {
+          "doc_id": "doc_0024",
+          "guess": null
+        },
+        {
+          "doc_id": "doc_0025",
+          "guess": null
+        },
+        {
+          "doc_id": "doc_0026",
+          "guess": null
+        },
+        {
+          "doc_id": "doc_0027",
+          "guess": null
+        },
+        {
+          "doc_id": "doc_0028",
+          "guess": null
+        },
+        {
+          "doc_id": "doc_0029",
+          "guess": null
+        },
+        {
+          "doc_id": "doc_0030",
+          "guess": null
+        }
+      ]
+    },
+    {
+      "penalty": 0.5,
+      "documents": [
+        {
+          "doc_id": "doc_0001",
+          "guess": null
+        },
+        {
+          "doc_id": "doc_0002",
+          "guess": null
+        },
+        {
+          "doc_id": "doc_0003",
+          "guess": null
+        },
+        {
+          "doc_id": "doc_0004",
+          "guess": null
+        },
+        {
+          "doc_id": "doc_0005",
+          "guess": null
+        },
+        {
+          "doc_id": "doc_0006",
+          "guess": null
+        },
+        {
+          "doc_id": "doc_0007",
+          "guess": null
+        },
+        {
+          "doc_id": "doc_0008",
+          "guess": null
+        },
+        {
+          "doc_id": "doc_0009",
+          "guess": null
+        },
+        {
+          "doc_id": "doc_0010",
+          "guess": null
+        },
+        {
+          "doc_id": "doc_0011",
+          "guess": null
+        },
+        {
+          "doc_id": "doc_0012",
+          "guess": null
+        },
+        {
+          "doc_id": "doc_0013",
+          "guess": null
+        },
+        {
+          "doc_id": "doc_0014",
+          "guess": null
+        },
+        {
+          "doc_id": "doc_0015",
+          "guess": null
+        },
+        {
+          "doc_id": "doc_0016",
+          "guess": null
+        },
+        {
+          "doc_id": "doc_0017",
+          "guess": null
+        },
+        {
+          "doc_id": "doc_0018",
+          "guess": null
+        },
+        {
+          "doc_id": "doc_0019",
+          "guess": null
+        },
+        {
+          "doc_id": "doc_0020",
+          "guess": null
+        },
+        {
+          "doc_id": "doc_0021",
+          "guess": null
+        },
+        {
+          "doc_id": "doc_0022",
+          "guess": null
+        },
+        {
+          "doc_id": "doc_0023",
+          "guess": null
+        },
+        {
+          "doc_id": "doc_0024",
+          "guess": null
+        },
+        {
+          "doc_id": "doc_0025",
+          "guess": null
+        },
+        {
+          "doc_id": "doc_0026",
+          "guess": null
+        },
+        {
+          "doc_id": "doc_0027",
+          "guess": null
+        },
+        {
+          "doc_id": "doc_0028",
+          "guess": null
+        },
+        {
+          "doc_id": "doc_0029",
+          "guess": null
+        },
+        {
+          "doc_id": "doc_0030",
+          "guess": null
+        }
+      ]
+    }
+  ]
+}

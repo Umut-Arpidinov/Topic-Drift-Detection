@@ -1,0 +1,7 @@
+length_class,method,n_documents,n_drift,n_clean,localized,wrong_location,no_alarm,clean_false_alarm,clean_correct,document_precision,document_recall,document_f1,drift_localization_rate,clean_false_alarm_rate,overall_success_rate
+long,untuned_phi_nf4,10,8,2,0,8,0,2,0,0.8,1.0,0.8888888888888888,0.0,1.0,0.0
+long,adalora_target8_held_out,10,8,2,4,4,0,2,0,0.8,1.0,0.8888888888888888,0.5,1.0,0.4
+medium,untuned_phi_nf4,10,8,2,0,8,0,2,0,0.8,1.0,0.8888888888888888,0.0,1.0,0.0
+medium,adalora_target8_held_out,10,8,2,3,5,0,1,1,0.8888888888888888,1.0,0.9411764705882353,0.375,0.5,0.4
+short,untuned_phi_nf4,10,8,2,3,5,0,2,0,0.8,1.0,0.8888888888888888,0.375,1.0,0.3
+short,adalora_target8_held_out,10,8,2,3,1,4,2,0,0.6666666666666666,0.5,0.5714285714285714,0.375,1.0,0.3

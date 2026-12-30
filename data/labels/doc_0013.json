@@ -1,0 +1,37 @@
+{
+  "doc_id": "doc_0013",
+  "length_class": "short",
+  "n_words": 1474,
+  "n_paragraphs": 40,
+  "n_chunks": 9,
+  "drift": true,
+  "drift_type": "entity",
+  "onset": {
+    "paragraph": 34,
+    "word": 1202,
+    "chunk": 8,
+    "relative_position": 0.815
+  },
+  "entity_swap": {
+    "from": [
+      "B-tree",
+      "B-trees",
+      "B tree"
+    ],
+    "to": "LSM-tree"
+  },
+  "base": {
+    "topic": "DB",
+    "title": "B-tree",
+    "source_type": "wikipedia"
+  },
+  "generation": {
+    "method": "llm_entity",
+    "prompt_id": "entity_v1",
+    "model": "Grok 4.7",
+    "seed": 3013
+  },
+  "validation": {
+    "human_checked": true
+  }
+}

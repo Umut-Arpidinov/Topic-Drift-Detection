@@ -1,0 +1,33 @@
+{
+  "doc_id": "doc_0024",
+  "length_class": "long",
+  "n_words": 8477,
+  "n_paragraphs": 175,
+  "n_chunks": 56,
+  "drift": true,
+  "drift_type": "stance",
+  "onset": {
+    "paragraph": 146,
+    "word": 7169,
+    "chunk": 47,
+    "relative_position": 0.846
+  },
+  "stance": {
+    "before": "supportive",
+    "after": "critical"
+  },
+  "base": {
+    "topic": "SEC",
+    "title": "Computer security",
+    "source_type": "wikipedia"
+  },
+  "generation": {
+    "method": "llm_stance",
+    "prompt_id": "stance_v1",
+    "model": "Grok 4.7",
+    "seed": 4024
+  },
+  "validation": {
+    "human_checked": true
+  }
+}

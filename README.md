@@ -14,7 +14,7 @@ Detecting and localizing **abrupt**, **gradual**, **entity**, and **stance** dri
 | Local refinement (Wk 7) | `refine_local(q16 + p16 + cliff)` | 18 | 0 | **80.0%** | 913 |
 | 2-stage hybrid filter (Wk 7) | `hybrid(cheap_hgb -> qwen_r16)` | 18 | 0 | **80.0%** | **292 (-68.0%)** |
 
-See [final_report.pdf](final_report.pdf) for the concise semester report (built from the template in [final_report.tex](final_report.tex)) and [report_week7.md](report_week7.md) for the full diagnostic audit and localization breakdown.
+See [final_report.tex](final_report.tex) for the concise semester report  and [report_week7.md](report_week7.md) for the full diagnostic audit and localization breakdown.
 
 ## Repository Structure
 

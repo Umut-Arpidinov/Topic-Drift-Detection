@@ -24,7 +24,7 @@ src/
   builders/        Benchmark construction scripts (abrupt, gradual, entity, stance, clean)
   notebooks/       Baseline, zero-shot LLM, ModernBERT, and Qwen/Phi fine-tuning notebooks
   localization/    Week 7 diagnostic audit, decoders, cheap filter, hybrid & refinement experiments
-  report/          Reproducible figure generator (generate_figures.py) & export script
+  report/          Reproducible figure generator (generate_figures.py)
 results/
   baselines/       Traditional unsupervised baseline outputs (Weeks 3-4)
   models/          Zero-shot LLM raw judgment logs & evaluations (Week 4)
@@ -35,7 +35,7 @@ results/
   scripts/         Reproducible LLM log evaluator
 figures/           Vector PDF figures included in the final report
 final_report.*     Final semester report (LaTeX source & compiled PDF)
-report_week1-7.*   Weekly sub-reports
+report_week1-7.md  Weekly sub-reports
 ```
 
 ## Omitted Large Files

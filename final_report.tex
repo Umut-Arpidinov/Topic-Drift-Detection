@@ -114,13 +114,13 @@ This semester I worked on detecting and localizing topic drift in long computer-
   \endhead
   \bottomrule
   \endlastfoot
-  1 & Cleaned 11 Wikipedia CS articles~\cite{wikipedia}; built abrupt, gradual, and entity docs (18/30). & Manual boundary checks on abrupt and gradual sets (12/18). & 18 docs built; 12 marked \texttt{human\_checked}. & \texttt{report\_week1} (\texttt{.md/.tex}) \\
-  2 & Built 6 stance and 6 clean docs (4 Grok~4.7 controls); finalized \texttt{manifest.jsonl}. & Manual checks on all 30 docs plus automated format checks. & Complete 30-doc benchmark (913 eligible chunks). & \texttt{report\_week2} (\texttt{.md/.tex}) \\
-  3 & Implemented Anchor, TextTiling, and PELT (3 penalties) in \texttt{.venv-pelt}. & Full 30-doc pilot evaluation ($\pm 1$ chunk tolerance). & Best baseline: PELT 0.01 (26.7\%, 2/24 loc, 0/6 FA). & \texttt{report\_week3} (\texttt{.md/.tex}) \\
-  4 & Added Adjacent, CUSUM, NER-Jaccard; ran 6 full-pilot zero-shot LLMs and partial Gemini. & Full 30-doc + 17-doc matched subset (with Gemini). & CUSUM best baseline (33.3\%); Qwen3:8B best ZS (46.7\%). & \texttt{report\_week4} (\texttt{.tex}) \\
-  5 & Built source-grouped 2-fold CV; trained ModernBERT, Qwen3-8B LoRA ($r{=}4,8,16$), AdaLoRA. & Held-out 913-chunk eval under \texttt{first\_alarm}. & Qwen LoRA $r{=}16$: 60.0\% (13/24, 1/6 FA); encoder/AdaLoRA flat. & \texttt{report\_week5} (\texttt{.md/.tex}) \\
-  6 & Built custom fused-QKV wrapper for Phi-4-mini; trained LoRA ($r{=}4,8,16$), AdaLoRA. & Held-out 913-chunk eval under \texttt{first\_alarm}. & Phi LoRA $r{=}8/16$: 40.0\% (vs.\ 10.0\% base); AdaLoRA unstable. & \texttt{report\_week6} (\texttt{.md/.tex/.pdf}) \\
-  7 & Built \texttt{src/localization/} audit, \texttt{step\_mle}, OOF LLR, ensembles, hybrid filter, \texttt{refine\_local}. & 103 variants + \texttt{verify\_all} SHA-256 and regression suite. & 80.0\% success (18/24, 0/6 FA); 68.0\% fewer LLM calls (292/913). & \texttt{report\_week7} (\texttt{.md}) \\
+  1 & Cleaned 11 Wikipedia CS articles~\cite{wikipedia}; built abrupt, gradual, and entity docs (18/30). & Manual boundary checks on abrupt and gradual sets (12/18). & 18 docs built; 12 marked \texttt{human\_checked}. & \texttt{report\_week1.md} \\
+  2 & Built 6 stance and 6 clean docs (4 Grok~4.7 controls); finalized \texttt{manifest.jsonl}. & Manual checks on all 30 docs plus automated format checks. & Complete 30-doc benchmark (913 eligible chunks). & \texttt{report\_week2.md} \\
+  3 & Implemented Anchor, TextTiling, and PELT (3 penalties) in \texttt{.venv-pelt}. & Full 30-doc pilot evaluation ($\pm 1$ chunk tolerance). & Best baseline: PELT 0.01 (26.7\%, 2/24 loc, 0/6 FA). & \texttt{report\_week3.md} \\
+  4 & Added Adjacent, CUSUM, NER-Jaccard; ran 6 full-pilot zero-shot LLMs and partial Gemini. & Full 30-doc + 17-doc matched subset (with Gemini). & CUSUM best baseline (33.3\%); Qwen3:8B best ZS (46.7\%). & \texttt{report\_week4.md} \\
+  5 & Built source-grouped 2-fold CV; trained ModernBERT, Qwen3-8B LoRA ($r{=}4,8,16$), AdaLoRA. & Held-out 913-chunk eval under \texttt{first\_alarm}. & Qwen LoRA $r{=}16$: 60.0\% (13/24, 1/6 FA); encoder/AdaLoRA flat. & \texttt{report\_week5.md} \\
+  6 & Built custom fused-QKV wrapper for Phi-4-mini; trained LoRA ($r{=}4,8,16$), AdaLoRA. & Held-out 913-chunk eval under \texttt{first\_alarm}. & Phi LoRA $r{=}8/16$: 40.0\% (vs.\ 10.0\% base); AdaLoRA unstable. & \texttt{report\_week6.md} \\
+  7 & Built \texttt{src/localization/} audit, \texttt{step\_mle}, OOF LLR, ensembles, hybrid filter, \texttt{refine\_local}. & 103 variants + \texttt{verify\_all} SHA-256 and regression suite. & 80.0\% success (18/24, 0/6 FA); 68.0\% fewer LLM calls (292/913). & \texttt{report\_week7.md} \\
 \end{longtable}
 }
 
@@ -288,12 +288,12 @@ Replacing \texttt{first\_alarm} with zero-parameter \texttt{step\_mle} immediate
 \instruction{Attach or link all weekly sub-reports in order.}
 
 \begin{itemize}[topsep=2pt,itemsep=2pt]
-  \item Week 1: \texttt{report\_week1.md}, \texttt{report\_week1.tex} --- Abrupt, gradual, and entity benchmark construction.
-  \item Week 2: \texttt{report\_week2.md}, \texttt{report\_week2.tex} --- Stance and clean controls; completed 30-document pilot.
-  \item Week 3: \texttt{report\_week3.md}, \texttt{report\_week3.tex} --- Traditional baselines (Anchor, TextTiling, PELT).
-  \item Week 4: \texttt{report\_week4.tex} --- Adjacent, CUSUM, NER-Jaccard, and zero-shot LLM evaluations.
-  \item Week 5: \texttt{report\_week5.md}, \texttt{report\_week5.tex} --- ModernBERT, Qwen3-8B LoRA, and AdaLoRA fine-tuning.
-  \item Week 6: \texttt{report\_week6.md}, \texttt{report\_week6.tex}, \texttt{report\_week6.pdf} --- Phi-4-mini LoRA and AdaLoRA fine-tuning.
+  \item Week 1: \texttt{report\_week1.md} --- Abrupt, gradual, and entity benchmark construction.
+  \item Week 2: \texttt{report\_week2.md} --- Stance and clean controls; completed 30-document pilot.
+  \item Week 3: \texttt{report\_week3.md} --- Traditional baselines (Anchor, TextTiling, PELT).
+  \item Week 4: \texttt{report\_week4.md} --- Adjacent, CUSUM, NER-Jaccard, and zero-shot LLM evaluations.
+  \item Week 5: \texttt{report\_week5.md} --- ModernBERT, Qwen3-8B LoRA, and AdaLoRA fine-tuning.
+  \item Week 6: \texttt{report\_week6.md} --- Phi-4-mini LoRA and AdaLoRA fine-tuning.
   \item Week 7: \texttt{report\_week7.md} --- Fold disparity audit, sequence decoding, hybrid filter, and boundary refinement.
 \end{itemize}
 
